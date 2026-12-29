@@ -1,0 +1,9 @@
+tmp/
+.DS_Store
+ios/*.xcodeproj
+ios/App/Info.plist
+.build/
+.swiftpm/
+DerivedData/
+.env
+.env.*

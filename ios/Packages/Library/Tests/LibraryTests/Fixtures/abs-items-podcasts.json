@@ -1,0 +1,40 @@
+{
+ "results": [
+  {
+   "id": "00000000-0000-4000-8000-000000000011",
+   "ino": "17344160",
+   "libraryId": "00000000-0000-4000-8000-000000000002",
+   "relPath": "Местный подкаст",
+   "isFile": false,
+   "addedAt": 1798315216170,
+   "updatedAt": 1798315216170,
+   "isMissing": false,
+   "isInvalid": false,
+   "mediaType": "podcast",
+   "media": {
+    "id": "00000000-0000-4000-8000-000000000012",
+    "metadata": {
+     "title": "Местный подкаст",
+     "author": "Студия у дома",
+     "description": null,
+     "feedUrl": null,
+     "type": "episodic"
+    },
+    "coverPath": null,
+    "numEpisodes": 3,
+    "size": 2882545
+   },
+   "numFiles": 3,
+   "size": 2882545
+  }
+ ],
+ "total": 1,
+ "limit": 0,
+ "page": 0,
+ "sortDesc": false,
+ "mediaType": "podcast",
+ "minified": true,
+ "collapseseries": false,
+ "include": "",
+ "offset": 0
+}

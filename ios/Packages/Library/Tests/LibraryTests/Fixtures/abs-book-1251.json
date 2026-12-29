@@ -1,0 +1,152 @@
+{
+ "id": "00000000-0000-4000-8000-000000000005",
+ "ino": "17344154",
+ "libraryId": "00000000-0000-4000-8000-000000000001",
+ "relPath": "kaloshi",
+ "isFile": false,
+ "addedAt": 1798315215874,
+ "updatedAt": 1798315215874,
+ "isMissing": false,
+ "isInvalid": false,
+ "mediaType": "book",
+ "media": {
+  "id": "00000000-0000-4000-8000-000000000006",
+  "metadata": {
+   "title": "Êàëîøè ñ÷àñòüÿ",
+   "authors": [
+    {
+     "id": "00000000-0000-4000-8000-000000000015",
+     "name": "Àíäåðñåí Ãàíñ"
+    }
+   ],
+   "narrators": [
+    "Ìàðèÿ Ãîëîñîâà"
+   ],
+   "series": [],
+   "publishedYear": null,
+   "description": null,
+   "authorName": "Àíäåðñåí Ãàíñ",
+   "narratorName": "Ìàðèÿ Ãîëîñîâà",
+   "seriesName": "",
+   "descriptionPlain": null
+  },
+  "coverPath": null,
+  "numTracks": 4,
+  "numAudioFiles": 4,
+  "numChapters": 4,
+  "duration": 120,
+  "size": 962642,
+  "libraryItemId": "00000000-0000-4000-8000-000000000005",
+  "audioFiles": [
+   {
+    "index": 1,
+    "ino": "17344155",
+    "metadata": {
+     "filename": "1.mp3",
+     "ext": ".mp3",
+     "relPath": "1.mp3",
+     "size": 240647
+    },
+    "addedAt": 1798315215873,
+    "updatedAt": 1798315215873,
+    "exclude": false,
+    "duration": 30,
+    "chapters": [],
+    "metaTags": {
+     "tagTitle": "Íà÷àëî",
+     "tagTrack": "1"
+    },
+    "mimeType": "audio/mpeg"
+   },
+   {
+    "index": 2,
+    "ino": "17344156",
+    "metadata": {
+     "filename": "2.mp3",
+     "ext": ".mp3",
+     "relPath": "2.mp3",
+     "size": 240667
+    },
+    "addedAt": 1798315215873,
+    "updatedAt": 1798315215873,
+    "exclude": false,
+    "duration": 30,
+    "chapters": [],
+    "metaTags": {
+     "tagTitle": "×òî ñëó÷èëîñü ñ ñîâåòíèêîì",
+     "tagTrack": "2"
+    },
+    "mimeType": "audio/mpeg"
+   },
+   {
+    "index": 3,
+    "ino": "17344157",
+    "metadata": {
+     "filename": "3.mp3",
+     "ext": ".mp3",
+     "relPath": "3.mp3",
+     "size": 240660
+    },
+    "addedAt": 1798315215873,
+    "updatedAt": 1798315215873,
+    "exclude": false,
+    "duration": 30,
+    "chapters": [],
+    "metaTags": {
+     "tagTitle": "Ïðèêëþ÷åíèÿ ñòîðîæà",
+     "tagTrack": "3"
+    },
+    "mimeType": "audio/mpeg"
+   },
+   {
+    "index": 4,
+    "ino": "17344158",
+    "metadata": {
+     "filename": "4.mp3",
+     "ext": ".mp3",
+     "relPath": "4.mp3",
+     "size": 240668
+    },
+    "addedAt": 1798315215873,
+    "updatedAt": 1798315215873,
+    "exclude": false,
+    "duration": 30,
+    "chapters": [],
+    "metaTags": {
+     "tagTitle": "Ëó÷øåå, ÷òî ïðèíåñëè êàëîøè",
+     "tagTrack": "4"
+    },
+    "mimeType": "audio/mpeg"
+   }
+  ],
+  "chapters": [
+   {
+    "id": 0,
+    "start": 0,
+    "end": 30,
+    "title": "Íà÷àëî"
+   },
+   {
+    "id": 1,
+    "start": 30,
+    "end": 60,
+    "title": "×òî ñëó÷èëîñü ñ ñîâåòíèêîì"
+   },
+   {
+    "id": 2,
+    "start": 60,
+    "end": 90,
+    "title": "Ïðèêëþ÷åíèÿ ñòîðîæà"
+   },
+   {
+    "id": 3,
+    "start": 90,
+    "end": 120,
+    "title": "Ëó÷øåå, ÷òî ïðèíåñëè êàëîøè"
+   }
+  ],
+  "ebookFile": null
+ },
+ "numFiles": 4,
+ "size": 962642
+}

@@ -1,0 +1,92 @@
+name: Kotcast
+options:
+  deploymentTarget:
+    iOS: "18.0"
+  # For an iPhone in neither Russian nor English; the source language of the catalogs is Russian.
+  developmentLanguage: en
+packages:
+  AudioCore:
+    path: Packages/AudioCore
+  DesignSystem:
+    path: Packages/DesignSystem
+  Library:
+    path: Packages/Library
+  Transcription:
+    path: Packages/Transcription
+targets:
+  Kotcast:
+    type: application
+    platform: iOS
+    sources: [App]
+    dependencies:
+      - package: AudioCore
+      - package: DesignSystem
+      - package: Library
+      - package: Transcription
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        UIBackgroundModes: [audio, fetch, processing]
+        BGTaskSchedulerPermittedIdentifiers:
+          [com.tapyard.kotcast.refresh, com.tapyard.kotcast.transcribe, com.tapyard.kotcast.transcribing.*]
+        ITSAppUsesNonExemptEncryption: false
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        LSSupportsOpeningDocumentsInPlace: true
+        CFBundleDocumentTypes:
+          - CFBundleTypeName: kotcast
+            CFBundleTypeRole: Editor
+            LSHandlerRank: Owner
+            LSItemContentTypes: [com.tapyard.kotcast.backup]
+          - CFBundleTypeName: OPML
+            CFBundleTypeRole: Viewer
+            LSHandlerRank: Alternate
+            LSItemContentTypes: [org.opml.opml]
+        UTExportedTypeDeclarations:
+          - UTTypeIdentifier: com.tapyard.kotcast.backup
+            UTTypeDescription: kotcast
+            UTTypeConformsTo: [public.data]
+            UTTypeTagSpecification: {public.filename-extension: [kotcast]}
+        UTImportedTypeDeclarations:
+          - UTTypeIdentifier: org.opml.opml
+            UTTypeDescription: OPML
+            UTTypeConformsTo: [public.xml]
+            UTTypeTagSpecification: {public.filename-extension: [opml], public.mime-type: [text/x-opml]}
+        # Feeds, covers and audio of some podcasts exist only over http; https is always asked first.
+        NSAppTransportSecurity: {NSAllowsArbitraryLoads: true}
+        # Asked for when a server of the listener is in the home network. Its English: App/Resources/InfoPlist.xcstrings.
+        NSLocalNetworkUsageDescription: Приложение подключается к вашему серверу Audiobookshelf в домашней сети.
+    settings:
+      base:
+        MARKETING_VERSION: "1.1"
+        # One more for every upload to App Store Connect.
+        CURRENT_PROJECT_VERSION: "11"
+        PRODUCT_BUNDLE_IDENTIFIER: com.tapyard.kotcast
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        DEVELOPMENT_TEAM: 68QJJA7HK9
+        CODE_SIGN_STYLE: Automatic
+        TARGETED_DEVICE_FAMILY: "1"
+        SWIFT_VERSION: "6.0"
+        SWIFT_EMIT_LOC_STRINGS: YES
+  # Simulators only: never run on the phones.
+  KotcastUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [UITests]
+    dependencies:
+      - target: Kotcast
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.tapyard.kotcast.uitests
+        GENERATE_INFOPLIST_FILE: YES
+        SWIFT_VERSION: "6.0"
+schemes:
+  Kotcast:
+    build:
+      targets:
+        Kotcast: all
+        KotcastUITests: [test]
+    test:
+      targets: [KotcastUITests]

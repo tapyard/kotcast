@@ -1,0 +1,184 @@
+{
+ "id": "00000000-0000-4000-8000-000000000009",
+ "ino": "17344129",
+ "libraryId": "00000000-0000-4000-8000-000000000001",
+ "relPath": "Анна Северова/Тихие вечера/1 - Пять вечеров",
+ "isFile": false,
+ "addedAt": 1798315215929,
+ "updatedAt": 1798315215929,
+ "isMissing": false,
+ "isInvalid": false,
+ "mediaType": "book",
+ "media": {
+  "id": "00000000-0000-4000-8000-000000000010",
+  "metadata": {
+   "title": "Пять вечеров",
+   "authors": [
+    {
+     "id": "00000000-0000-4000-8000-000000000013",
+     "name": "Анна Северова"
+    }
+   ],
+   "narrators": [
+    "Пётр Чтецов"
+   ],
+   "series": [
+    {
+     "id": "00000000-0000-4000-8000-000000000014",
+     "name": "Тихие вечера",
+     "sequence": "1"
+    }
+   ],
+   "publishedYear": "2019",
+   "description": "<p>Пять коротких вечеров у реки.</p><p>Вторая строка &amp; конец.</p>",
+   "authorName": "Анна Северова",
+   "narratorName": "Пётр Чтецов",
+   "seriesName": "Тихие вечера #1",
+   "descriptionPlain": "Пять коротких вечеров у реки.Вторая строка & конец."
+  },
+  "coverPath": null,
+  "numTracks": 5,
+  "numAudioFiles": 5,
+  "numChapters": 5,
+  "duration": 300,
+  "size": 2404302,
+  "libraryItemId": "00000000-0000-4000-8000-000000000009",
+  "audioFiles": [
+   {
+    "index": 1,
+    "ino": "17344130",
+    "metadata": {
+     "filename": "01.mp3",
+     "ext": ".mp3",
+     "relPath": "01.mp3",
+     "size": 480864
+    },
+    "addedAt": 1798315215924,
+    "updatedAt": 1798315215924,
+    "exclude": false,
+    "duration": 60,
+    "chapters": [],
+    "metaTags": {
+     "tagTitle": "Туман над рекой",
+     "tagTrack": "1/5"
+    },
+    "mimeType": "audio/mpeg"
+   },
+   {
+    "index": 2,
+    "ino": "17344131",
+    "metadata": {
+     "filename": "02.mp3",
+     "ext": ".mp3",
+     "relPath": "02.mp3",
+     "size": 480861
+    },
+    "addedAt": 1798315215924,
+    "updatedAt": 1798315215924,
+    "exclude": false,
+    "duration": 60,
+    "chapters": [],
+    "metaTags": {
+     "tagTitle": "Старый причал",
+     "tagTrack": "2/5"
+    },
+    "mimeType": "audio/mpeg"
+   },
+   {
+    "index": 3,
+    "ino": "17344132",
+    "metadata": {
+     "filename": "03.mp3",
+     "ext": ".mp3",
+     "relPath": "03.mp3",
+     "size": 480868
+    },
+    "addedAt": 1798315215925,
+    "updatedAt": 1798315215925,
+    "exclude": false,
+    "duration": 60,
+    "chapters": [],
+    "metaTags": {
+     "tagTitle": "Письмо без адреса",
+     "tagTrack": "3/5"
+    },
+    "mimeType": "audio/mpeg"
+   },
+   {
+    "index": 4,
+    "ino": "17344133",
+    "metadata": {
+     "filename": "04.mp3",
+     "ext": ".mp3",
+     "relPath": "04.mp3",
+     "size": 480865
+    },
+    "addedAt": 1798315215925,
+    "updatedAt": 1798315215925,
+    "exclude": false,
+    "duration": 60,
+    "chapters": [],
+    "metaTags": {
+     "tagTitle": "Последний паром",
+     "tagTrack": "4/5"
+    },
+    "mimeType": "audio/mpeg"
+   },
+   {
+    "index": 5,
+    "ino": "17344134",
+    "metadata": {
+     "filename": "05.mp3",
+     "ext": ".mp3",
+     "relPath": "05.mp3",
+     "size": 480844
+    },
+    "addedAt": 1798315215925,
+    "updatedAt": 1798315215925,
+    "exclude": false,
+    "duration": 60,
+    "chapters": [],
+    "metaTags": {
+     "tagTitle": "Утро",
+     "tagTrack": "5/5"
+    },
+    "mimeType": "audio/mpeg"
+   }
+  ],
+  "chapters": [
+   {
+    "id": 0,
+    "start": 0,
+    "end": 60,
+    "title": "Туман над рекой"
+   },
+   {
+    "id": 1,
+    "start": 60,
+    "end": 120,
+    "title": "Старый причал"
+   },
+   {
+    "id": 2,
+    "start": 120,
+    "end": 180,
+    "title": "Письмо без адреса"
+   },
+   {
+    "id": 3,
+    "start": 180,
+    "end": 240,
+    "title": "Последний паром"
+   },
+   {
+    "id": 4,
+    "start": 240,
+    "end": 300,
+    "title": "Утро"
+   }
+  ],
+  "ebookFile": null
+ },
+ "numFiles": 5,
+ "size": 2404302
+}

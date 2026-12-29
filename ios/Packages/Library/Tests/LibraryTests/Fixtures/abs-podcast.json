@@ -1,0 +1,138 @@
+{
+ "id": "00000000-0000-4000-8000-000000000011",
+ "ino": "17344160",
+ "libraryId": "00000000-0000-4000-8000-000000000002",
+ "relPath": "Местный подкаст",
+ "isFile": false,
+ "addedAt": 1798315216170,
+ "updatedAt": 1798315216170,
+ "isMissing": false,
+ "isInvalid": false,
+ "mediaType": "podcast",
+ "media": {
+  "id": "00000000-0000-4000-8000-000000000012",
+  "metadata": {
+   "title": "Местный подкаст",
+   "author": "Студия у дома",
+   "description": null,
+   "feedUrl": null,
+   "type": "episodic"
+  },
+  "coverPath": null,
+  "numEpisodes": 3,
+  "size": 2882545,
+  "libraryItemId": "00000000-0000-4000-8000-000000000011",
+  "episodes": [
+   {
+    "libraryItemId": "00000000-0000-4000-8000-000000000011",
+    "id": "00000000-0000-4000-8000-000000000017",
+    "index": null,
+    "season": null,
+    "episode": null,
+    "episodeType": null,
+    "title": "Выпуск 1. Проверка",
+    "description": "<p>Заметки к выпуску 1: <a href=\"https://example.com/\">ссылка</a></p>",
+    "pubDate": "2026-12-01T10:00:00",
+    "chapters": [],
+    "audioFile": {
+     "index": 1,
+     "ino": "17344161",
+     "metadata": {
+      "filename": "Выпуск 1.mp3",
+      "ext": ".mp3",
+      "relPath": "Выпуск 1.mp3",
+      "size": 720870
+     },
+     "addedAt": 1798315216169,
+     "updatedAt": 1798315216169,
+     "exclude": false,
+     "duration": 90,
+     "chapters": [],
+     "metaTags": {
+      "tagTitle": "Выпуск 1. Проверка"
+     },
+     "mimeType": "audio/mpeg"
+    },
+    "publishedAt": 1796108400000,
+    "addedAt": 1798315216172,
+    "updatedAt": 1798315216172,
+    "size": 720870,
+    "duration": 90
+   },
+   {
+    "libraryItemId": "00000000-0000-4000-8000-000000000011",
+    "id": "00000000-0000-4000-8000-000000000018",
+    "index": null,
+    "season": null,
+    "episode": null,
+    "episodeType": null,
+    "title": "Выпуск 2. Проверка",
+    "description": "<p>Заметки к выпуску 2: <a href=\"https://example.com/\">ссылка</a></p>",
+    "pubDate": "2026-12-02T10:00:00",
+    "chapters": [],
+    "audioFile": {
+     "index": 1,
+     "ino": "17344162",
+     "metadata": {
+      "filename": "Выпуск 2.mp3",
+      "ext": ".mp3",
+      "relPath": "Выпуск 2.mp3",
+      "size": 960779
+     },
+     "addedAt": 1798315216169,
+     "updatedAt": 1798315216169,
+     "exclude": false,
+     "duration": 120,
+     "chapters": [],
+     "metaTags": {
+      "tagTitle": "Выпуск 2. Проверка"
+     },
+     "mimeType": "audio/mpeg"
+    },
+    "publishedAt": 1796194800000,
+    "addedAt": 1798315216172,
+    "updatedAt": 1798315216172,
+    "size": 960779,
+    "duration": 120
+   },
+   {
+    "libraryItemId": "00000000-0000-4000-8000-000000000011",
+    "id": "00000000-0000-4000-8000-000000000019",
+    "index": null,
+    "season": null,
+    "episode": null,
+    "episodeType": null,
+    "title": "Выпуск 3. Проверка",
+    "description": "<p>Заметки к выпуску 3: <a href=\"https://example.com/\">ссылка</a></p>",
+    "pubDate": "2026-12-03T10:00:00",
+    "chapters": [],
+    "audioFile": {
+     "index": 1,
+     "ino": "17344163",
+     "metadata": {
+      "filename": "Выпуск 3.mp3",
+      "ext": ".mp3",
+      "relPath": "Выпуск 3.mp3",
+      "size": 1200896
+     },
+     "addedAt": 1798315216169,
+     "updatedAt": 1798315216169,
+     "exclude": false,
+     "duration": 150,
+     "chapters": [],
+     "metaTags": {
+      "tagTitle": "Выпуск 3. Проверка"
+     },
+     "mimeType": "audio/mpeg"
+    },
+    "publishedAt": 1796281200000,
+    "addedAt": 1798315216172,
+    "updatedAt": 1798315216172,
+    "size": 1200896,
+    "duration": 150
+   }
+  ]
+ },
+ "numFiles": 3,
+ "size": 2882545
+}

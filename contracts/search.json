@@ -1,0 +1,32 @@
+[
+  {
+    "query": "радио-т",
+    "expect": "Радио-Т",
+    "variants": ["радио-т", "радио т", "radio-t", "radio t"]
+  },
+  {
+    "query": "радио т",
+    "expect": "Радио-Т",
+    "variants": ["радио т", "radio t"]
+  },
+  {
+    "query": "radio-t",
+    "expect": "Радио-Т",
+    "variants": ["radio-t", "radio t", "радио-т", "радио т"]
+  },
+  {
+    "query": "radio t",
+    "expect": "Радио-Т",
+    "variants": ["radio t", "радио т"]
+  },
+  {
+    "query": "завтракаст",
+    "expect": "Завтракаст",
+    "variants": ["завтракаст", "zavtrakast"]
+  },
+  {
+    "query": "zavtracast",
+    "expect": "Завтракаст",
+    "variants": ["zavtracast", "завтракаст", "яфмекфсфые"]
+  }
+]

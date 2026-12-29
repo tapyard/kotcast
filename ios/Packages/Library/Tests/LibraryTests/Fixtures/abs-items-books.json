@@ -1,0 +1,137 @@
+{
+ "results": [
+  {
+   "id": "00000000-0000-4000-8000-000000000003",
+   "ino": "17344140",
+   "libraryId": "00000000-0000-4000-8000-000000000001",
+   "relPath": "Без тегов",
+   "isFile": false,
+   "addedAt": 1798315215848,
+   "updatedAt": 1798315215848,
+   "isMissing": false,
+   "isInvalid": false,
+   "mediaType": "book",
+   "media": {
+    "id": "00000000-0000-4000-8000-000000000004",
+    "metadata": {
+     "title": "Без тегов",
+     "authorName": "",
+     "narratorName": "",
+     "seriesName": "",
+     "publishedYear": null,
+     "description": null
+    },
+    "coverPath": "/books/cover.jpg",
+    "numTracks": 12,
+    "numAudioFiles": 12,
+    "numChapters": 12,
+    "duration": 240,
+    "size": 1925940
+   },
+   "numFiles": 13,
+   "size": 1928328
+  },
+  {
+   "id": "00000000-0000-4000-8000-000000000005",
+   "ino": "17344154",
+   "libraryId": "00000000-0000-4000-8000-000000000001",
+   "relPath": "kaloshi",
+   "isFile": false,
+   "addedAt": 1798315215874,
+   "updatedAt": 1798315215874,
+   "isMissing": false,
+   "isInvalid": false,
+   "mediaType": "book",
+   "media": {
+    "id": "00000000-0000-4000-8000-000000000006",
+    "metadata": {
+     "title": "Êàëîøè ñ÷àñòüÿ",
+     "authorName": "Àíäåðñåí Ãàíñ",
+     "narratorName": "Ìàðèÿ Ãîëîñîâà",
+     "seriesName": "",
+     "publishedYear": null,
+     "description": null
+    },
+    "coverPath": null,
+    "numTracks": 4,
+    "numAudioFiles": 4,
+    "numChapters": 4,
+    "duration": 120,
+    "size": 962642
+   },
+   "numFiles": 4,
+   "size": 962642
+  },
+  {
+   "id": "00000000-0000-4000-8000-000000000007",
+   "ino": "17344136",
+   "libraryId": "00000000-0000-4000-8000-000000000001",
+   "relPath": "Иван Лесной/Три части",
+   "isFile": false,
+   "addedAt": 1798315215899,
+   "updatedAt": 1798315215899,
+   "isMissing": false,
+   "isInvalid": false,
+   "mediaType": "book",
+   "media": {
+    "id": "00000000-0000-4000-8000-000000000008",
+    "metadata": {
+     "title": "Три части",
+     "authorName": "Иван Лесной",
+     "narratorName": "",
+     "seriesName": "",
+     "publishedYear": null,
+     "description": null
+    },
+    "coverPath": null,
+    "numTracks": 1,
+    "numAudioFiles": 1,
+    "numChapters": 3,
+    "duration": 150,
+    "size": 1200913
+   },
+   "numFiles": 1,
+   "size": 1200913
+  },
+  {
+   "id": "00000000-0000-4000-8000-000000000009",
+   "ino": "17344129",
+   "libraryId": "00000000-0000-4000-8000-000000000001",
+   "relPath": "Анна Северова/Тихие вечера/1 - Пять вечеров",
+   "isFile": false,
+   "addedAt": 1798315215929,
+   "updatedAt": 1798315215929,
+   "isMissing": false,
+   "isInvalid": false,
+   "mediaType": "book",
+   "media": {
+    "id": "00000000-0000-4000-8000-000000000010",
+    "metadata": {
+     "title": "Пять вечеров",
+     "authorName": "Анна Северова",
+     "narratorName": "Пётр Чтецов",
+     "seriesName": "Тихие вечера #1",
+     "publishedYear": "2019",
+     "description": "<p>Пять коротких вечеров у реки.</p><p>Вторая строка &amp; конец.</p>"
+    },
+    "coverPath": null,
+    "numTracks": 5,
+    "numAudioFiles": 5,
+    "numChapters": 5,
+    "duration": 300,
+    "size": 2404302
+   },
+   "numFiles": 5,
+   "size": 2404302
+  }
+ ],
+ "total": 4,
+ "limit": 0,
+ "page": 0,
+ "sortDesc": false,
+ "mediaType": "book",
+ "minified": true,
+ "collapseseries": false,
+ "include": "",
+ "offset": 0
+}

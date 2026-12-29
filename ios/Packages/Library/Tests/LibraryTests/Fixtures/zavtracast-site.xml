@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"
+	xmlns:content="http://purl.org/rss/1.0/modules/content/"
+	xmlns:wfw="http://wellformedweb.org/CommentAPI/"
+	xmlns:dc="http://purl.org/dc/elements/1.1/"
+	xmlns:atom="http://www.w3.org/2005/Atom"
+	xmlns:sy="http://purl.org/rss/1.0/modules/syndication/"
+	xmlns:slash="http://purl.org/rss/1.0/modules/slash/"
+	xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd"
+xmlns:podcast="https://podcastindex.org/namespace/1.0"
+xmlns:rawvoice="https://blubrry.com/developer/rawvoice-rss/"
+>
+<channel>
+	<title>Zavtracast (Завтракаст)</title>
+	<atom:link href="https://zavtracast.ru/feed/podcast" rel="self" type="application/rss+xml" />
+	<link>https://zavtracast.ru/</link>
+	<description>Завтрашний день в технологиях, играх, медиа и интернете. Обо всём понемногу, с юмором и хорошей музыкой. 18+</description>
+	<lastBuildDate>Tue, 22 Dec 2026 18:54:01 +0000</lastBuildDate>
+	<language>ru</language>
+	<sy:updatePeriod>hourly</sy:updatePeriod>
+	<sy:updateFrequency>1</sy:updateFrequency>
+	<generator>Blubrry PowerPress/11.19.0</generator>
+		<atom:link rel="hub" href="https://pubsubhubbub.appspot.com/" />
+	<itunes:author>Ведущие</itunes:author>
+	<itunes:explicit>true</itunes:explicit>
+	<itunes:image href="https://zavtracast.ru/wp-content/uploads/2025/12/cover4_lowq.jpg" />
+	<itunes:type>episodic</itunes:type>
+	<podcast:medium>podcast</podcast:medium>
+	<image>
+		<title>Zavtracast (Завтракаст)</title>
+		<url>https://zavtracast.ru/wp-content/uploads/2025/12/cover4_lowq.jpg</url>
+		<link>https://zavtracast.ru</link>
+	</image>
+	<itunes:category text="Leisure">
+		<itunes:category text="Video Games" />
+	</itunes:category>
+	<itunes:category text="News">
+		<itunes:category text="Tech News" />
+	</itunes:category>
+	<itunes:category text="Comedy" />
+	<rawvoice:rating>TV-MA</rawvoice:rating>
+	<rawvoice:location>Russia</rawvoice:location>
+	<podcast:location rel="subject">Russia</podcast:location>
+	<rawvoice:donate href="https://patreon.com/zavtracast">Поддержать на Patreon</rawvoice:donate>
+	<podcast:funding url="https://patreon.com/zavtracast">Поддержать на Patreon</podcast:funding>
+	<podcast:podping usesPodping="true" />
+	<podcast:guid>5d69f3e8-d64e-511f-bc7e-1b1bddd0cb62</podcast:guid>
+        <podcast:trailer url="https://media.blubrry.com/zavtracast/zavtracast.ru/p/trailer-fixed.mp3" pubdate="Fri, 26 Aug 2022 15:03:00 +0000" length="1310562" type="audio/mpeg" season="1">Трейлер «Кабинет Лора»</podcast:trailer>
+            	<item>
+		<title>Завтракаст 398 – Несложное печенье</title>
+		<link>https://zavtracast.ru/398.html</link>
+		<pubDate>Thu, 17 Dec 2026 11:18:41 +0000</pubDate>
+		<guid isPermaLink="false">https://zavtracast.ru/?p=4532</guid>
+		<description><![CDATA[<p>Новый выпуск про игры, технологии и кино [&#8230;]</p>]]></description>
+		<enclosure url="https://media.blubrry.com/zavtracast/zavtracast.ru/p/zavtracast398-cookie.mp3" length="277246776" type="audio/mpeg" />
+		<itunes:image href="https://zavtracast.ru/p/zavtracast_new398.jpg" />
+		<itunes:season>11</itunes:season>
+		<podcast:season>11</podcast:season>
+		<itunes:episode>398</itunes:episode>
+		<podcast:episode>398</podcast:episode>
+		<itunes:episodeType>full</itunes:episodeType>
+		<itunes:explicit>false</itunes:explicit>
+		<itunes:duration>4:48:23</itunes:duration>
+		<rawvoice:poster url="https://zavtracast.ru/p/zavtracast_yt398.jpg" />
+	</item>
+<item>
+		<title>Завтракаст 397 – Дрип-пакет</title>
+		<link>https://zavtracast.ru/397.html</link>
+		<pubDate>Sun, 06 Dec 2026 19:30:36 +0000</pubDate>
+		<guid isPermaLink="false">https://zavtracast.ru/?p=4525</guid>
+		<description><![CDATA[<p>Новый выпуск про игры, технологии и кино [&#8230;]</p>]]></description>
+		<enclosure url="https://media.blubrry.com/zavtracast/zavtracast.ru/p/zavtracast397-drip.mp3" length="256277428" type="audio/mpeg" />
+		<itunes:image href="https://zavtracast.ru/p/zavtracast_new397.jpg" />
+		<itunes:season>11</itunes:season>
+		<podcast:season>11</podcast:season>
+		<itunes:episode>397</itunes:episode>
+		<podcast:episode>397</podcast:episode>
+		<itunes:episodeType>full</itunes:episodeType>
+		<itunes:explicit>false</itunes:explicit>
+		<itunes:duration>4:26:17</itunes:duration>
+		<rawvoice:poster url="https://zavtracast.ru/p/zavtracast_yt397.jpg" />
+	</item>
+<item>
+		<title>Завтракаст 396 – Отпуск в Леониде</title>
+		<link>https://zavtracast.ru/396.html</link>
+		<pubDate>Thu, 26 Nov 2026 18:40:07 +0000</pubDate>
+		<guid isPermaLink="false">https://zavtracast.ru/?p=4521</guid>
+		<description><![CDATA[<p>Новый выпуск про игры, технологии и кино [&#8230;]</p>]]></description>
+		<enclosure url="https://media.blubrry.com/zavtracast/zavtracast.ru/p/zavtracast396-gtavi.mp3" length="259940285" type="audio/mpeg" />
+		<itunes:image href="https://zavtracast.ru/p/zavtracast_new396.jpg" />
+		<itunes:season>11</itunes:season>
+		<podcast:season>11</podcast:season>
+		<itunes:episode>396</itunes:episode>
+		<podcast:episode>396</podcast:episode>
+		<itunes:episodeType>full</itunes:episodeType>
+		<itunes:explicit>false</itunes:explicit>
+		<itunes:duration>4:29:22</itunes:duration>
+		<rawvoice:poster url="https://zavtracast.ru/p/zavtracast_yt396.jpg" />
+	</item>
+</channel>
+</rss>

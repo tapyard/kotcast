@@ -1,0 +1,102 @@
+{
+ "id": "00000000-0000-4000-8000-000000000007",
+ "ino": "17344136",
+ "libraryId": "00000000-0000-4000-8000-000000000001",
+ "relPath": "Иван Лесной/Три части",
+ "isFile": false,
+ "addedAt": 1798315215899,
+ "updatedAt": 1798315215899,
+ "isMissing": false,
+ "isInvalid": false,
+ "mediaType": "book",
+ "media": {
+  "id": "00000000-0000-4000-8000-000000000008",
+  "metadata": {
+   "title": "Три части",
+   "authors": [
+    {
+     "id": "00000000-0000-4000-8000-000000000016",
+     "name": "Иван Лесной"
+    }
+   ],
+   "narrators": [],
+   "series": [],
+   "publishedYear": null,
+   "description": null,
+   "authorName": "Иван Лесной",
+   "narratorName": "",
+   "seriesName": "",
+   "descriptionPlain": null
+  },
+  "coverPath": null,
+  "numTracks": 1,
+  "numAudioFiles": 1,
+  "numChapters": 3,
+  "duration": 150,
+  "size": 1200913,
+  "libraryItemId": "00000000-0000-4000-8000-000000000007",
+  "audioFiles": [
+   {
+    "index": 1,
+    "ino": "17344139",
+    "metadata": {
+     "filename": "Три части.mp3",
+     "ext": ".mp3",
+     "relPath": "Три части.mp3",
+     "size": 1200913
+    },
+    "addedAt": 1798315215899,
+    "updatedAt": 1798315215899,
+    "exclude": false,
+    "duration": 150,
+    "chapters": [
+     {
+      "start": 0,
+      "end": 50,
+      "title": "Начало",
+      "id": 0
+     },
+     {
+      "start": 50,
+      "end": 100,
+      "title": "Середина",
+      "id": 1
+     },
+     {
+      "start": 100,
+      "end": 150,
+      "title": "Конец",
+      "id": 2
+     }
+    ],
+    "metaTags": {
+     "tagTitle": "Три части"
+    },
+    "mimeType": "audio/mpeg"
+   }
+  ],
+  "chapters": [
+   {
+    "start": 0,
+    "end": 50,
+    "title": "Начало",
+    "id": 0
+   },
+   {
+    "start": 50,
+    "end": 100,
+    "title": "Середина",
+    "id": 1
+   },
+   {
+    "start": 100,
+    "end": 150,
+    "title": "Конец",
+    "id": 2
+   }
+  ],
+  "ebookFile": null
+ },
+ "numFiles": 1,
+ "size": 1200913
+}

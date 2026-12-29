@@ -1,0 +1,37 @@
+{
+ "id": "00000000-0000-4000-8000-000000000020",
+ "username": "kotcast",
+ "type": "root",
+ "mediaProgress": [
+  {
+   "id": "00000000-0000-4000-8000-000000000021",
+   "libraryItemId": "00000000-0000-4000-8000-000000000009",
+   "episodeId": null,
+   "mediaItemId": "00000000-0000-4000-8000-000000000010",
+   "mediaItemType": "book",
+   "duration": 300,
+   "progress": 0,
+   "currentTime": 0,
+   "isFinished": false,
+   "hideFromContinueListening": false,
+   "lastUpdate": 1798315911660,
+   "startedAt": 1798315911602,
+   "finishedAt": null
+  },
+  {
+   "id": "00000000-0000-4000-8000-000000000022",
+   "libraryItemId": "00000000-0000-4000-8000-000000000011",
+   "episodeId": "00000000-0000-4000-8000-000000000017",
+   "mediaItemId": "00000000-0000-4000-8000-000000000017",
+   "mediaItemType": "podcastEpisode",
+   "duration": 90,
+   "progress": 0.1111111111111111,
+   "currentTime": 10,
+   "isFinished": false,
+   "hideFromContinueListening": false,
+   "lastUpdate": 1798315912608,
+   "startedAt": 1798315911606,
+   "finishedAt": null
+  }
+ ]
+}

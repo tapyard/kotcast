@@ -1,0 +1,35 @@
+{
+ "resultCount": 3,
+ "results": [
+  {
+   "wrapperType": "track",
+   "kind": "podcast",
+   "collectionId": 256504435,
+   "collectionName": "Радио-Т",
+   "feedUrl": "https://feeds.feedburner.com/Radio-t",
+   "artworkUrl100": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts115/v4/93/66/b5/9366b579-dd53-68e8-0230-9da4bc1db1cf/mza_8842407178439681051.jpg/100x100bb.jpg",
+   "artworkUrl600": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts115/v4/93/66/b5/9366b579-dd53-68e8-0230-9da4bc1db1cf/mza_8842407178439681051.jpg/600x600bb.jpg",
+   "artistName": "Ведущие"
+  },
+  {
+   "wrapperType": "track",
+   "kind": "podcast",
+   "collectionId": 1537446530,
+   "collectionName": "Radio T-Rock: Voces del Entretenimiento",
+   "feedUrl": "https://radiot-rock.com/podcast/feed.xml",
+   "artworkUrl100": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts116/v4/83/95/bc/8395bc49-d25d-cf89-c872-924293e908e6/mza_4017292858173625491.jpg/100x100bb.jpg",
+   "artworkUrl600": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts116/v4/83/95/bc/8395bc49-d25d-cf89-c872-924293e908e6/mza_4017292858173625491.jpg/600x600bb.jpg",
+   "artistName": "Ведущие"
+  },
+  {
+   "wrapperType": "track",
+   "kind": "podcast",
+   "collectionId": 505841407,
+   "collectionName": "Радио-Т Архивы",
+   "feedUrl": "https://radio-t.com/podcast-archives.rss",
+   "artworkUrl100": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts115/v4/6a/82/45/6a824563-bf7a-6985-b996-ff47f294d29d/mza_17860303846309005000.png/100x100bb.jpg",
+   "artworkUrl600": "https://is1-ssl.mzstatic.com/image/thumb/Podcasts115/v4/6a/82/45/6a824563-bf7a-6985-b996-ff47f294d29d/mza_17860303846309005000.png/600x600bb.jpg",
+   "artistName": "Ведущие"
+  }
+ ]
+}

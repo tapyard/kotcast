@@ -1,0 +1,6 @@
+[
+  {
+    "feeds": ["https://radio-t.com/podcast.rss", "https://feeds.feedburner.com/Radio-t"],
+    "archive": "https://radio-t.com/podcast-archives.rss"
+  }
+]
