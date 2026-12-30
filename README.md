@@ -1,6 +1,6 @@
 # Kotcast
 
-Приложение для подкастов на iPhone: звук, который не пропадает в лифте, расшифровки прямо на телефоне, своя скорость и высота голоса для каждого подкаста. Без регистрации, рекламы и покупок, данные о слушателе не собираются.
+Приложение для подкастов на iPhone: звук, который не пропадает без сети, расшифровки прямо на телефоне, своя скорость и высота голоса для каждого подкаста. Без регистрации, рекламы и покупок, данные о слушателе не собираются.
 
 A podcast app for iPhone. It plays from the file on the phone while the rest is still being loaded, so a lost connection does not stop the sound; it makes transcripts on the device and keeps a speed and a pitch for each podcast. No account, no ads, no purchases, no data collected.
 

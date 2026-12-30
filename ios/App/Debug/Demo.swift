@@ -275,9 +275,9 @@
           try? await app.library.exportBackup(to: file)
           app.openFile(file)
         case "welcome-value": app.welcome?.go(to: .value)
-        case "welcome-text", "welcome-sound":
+        case "welcome-text":
           app.welcome?.go(to: .value)
-          app.welcome?.slide = place == "welcome-text" ? 1 : 2
+          app.welcome?.slide = 1
         case "welcome-move": app.welcome?.go(to: .move)
         // As if the file had been chosen in the picker of the system.
         case "welcome-list": app.bring(folder.appending(path: "import.opml"))
@@ -286,12 +286,15 @@
           app.welcome?.search.genre = 1533
           app.welcome?.go(to: .pick)
         // After «Подписаться» on what is ticked: the slides with a podcast of the listener.
-        case "welcome-own", "welcome-own-sound":
+        case "welcome-own":
           guard let all = try? await app.directory.popular(country: "RU", genre: nil), let show = all.first(where: { $0.title == "Радио-Т" }) ?? all.first else { continue }
           app.welcome?.toggle(show)
           app.add([OPML.Feed(title: show.title, url: show.feedURL.absoluteString)])
           app.welcome?.go(to: .value)
-          app.welcome?.slide = place == "welcome-own" ? 0 : 2
+        // «Попробовать со звуком»
+        case "welcome-try":
+          for _ in 0..<80 where !app.canPlayShown { try? await Task.sleep(for: .milliseconds(100)) }
+          app.playShown()
         case "welcome-loads": app.welcome?.go(to: .loads)
         case "language": if let show = sound?.row.showID { router.sheet = .speechLanguage(show, then: nil) }
         case "server-login": router.push(.serverLogin)

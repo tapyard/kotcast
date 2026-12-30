@@ -11,14 +11,16 @@ import Observation
   /// The last step was one back: the pages go the other way.
   private(set) var isBack = false
   /// The episode in the player of the slides.
-  enum Shown {
+  enum Shown: Equatable {
     case own(EpisodeItem, duration: TimeInterval, chapters: [Chapter])
     case invented
   }
 
-  /// Found once: it does not change under the eyes of the listener.
+  /// Found once; only an invented one gives way to that of the listener.
   fileprivate(set) var shown: Shown?
-  /// Of the three about the player.
+  /// The player of the slides is the real one, with `shown` in it.
+  fileprivate(set) var isLive = false
+  /// Of those about the player.
   var slide = 0
   /// The words and the genre the first podcasts are looked for with.
   let search = SearchState(scope: .directories)
@@ -42,17 +44,37 @@ import Observation
 
 extension AppModel {
   /// The newest episode of a podcast that was just added, first of those ticked first. The feeds may still be on their way: after some
-  /// seconds, or when nothing was added, an invented one takes the place.
+  /// seconds, or when nothing was added, an invented one takes the place, until that of the listener comes after all.
   func findShown() async {
-    guard let welcome, welcome.shown == nil else { return }
+    guard let welcome else { return }
+    if case .own = welcome.shown { return }
     let end = ContinuousClock.now + .seconds(6)
-    repeat {
-      if let own = await ownEpisode(welcome) { return welcome.shown = own }
-      guard transfer.work != nil else { break }
+    while !Task.isCancelled {
+      // Before it is looked for: what comes meanwhile is found in the next turn.
+      let isComing = transfer.work != nil
+      if let own = await ownEpisode(welcome) {
+        welcome.shown = own
+        // Over Wi-Fi, while the slides are read: by the first press on play a part of it is here.
+        if case .own(let row, _, _) = own, newEpisodes != .never { downloads.loadMany([row.id]) }
+        return
+      }
+      if !isComing || ContinuousClock.now > end, welcome.shown == nil { welcome.shown = .invented }
+      guard isComing else { return }
       try? await Task.sleep(for: .milliseconds(250))
-    } while !Task.isCancelled && ContinuousClock.now < end
-    // Left for another page: the next time it is looked for again.
-    if !Task.isCancelled { welcome.shown = .invented }
+    }
+  }
+
+  /// «Попробовать со звуком»: from here on the slides have the player itself.
+  func playShown() {
+    guard let welcome, case .own(let row, _, _) = welcome.shown else { return }
+    welcome.isLive = true
+    playback.play(row.id)
+  }
+
+  /// Its audio is here or can come.
+  var canPlayShown: Bool {
+    guard case .own(let row, _, _) = welcome?.shown, !isGone(row.id) else { return false }
+    return hasEpisodeNetwork || downloads.stored[row.id] != nil
   }
 
   private func ownEpisode(_ welcome: Welcome) async -> Welcome.Shown? {
@@ -64,10 +86,13 @@ extension AppModel {
     var ticked: [ShowID] = []
     for show in welcome.chosen { if let id = try? await library.showID(at: show.feedURL) { ticked.append(id) } }
     let others = latest.values.sorted { ($0.publishedAt ?? .distantPast) > ($1.publishedAt ?? .distantPast) }
-    // Too short a one has nothing to zoom into, and without its length there is no timeline.
-    let row = (ticked.compactMap { latest[$0] } + others).first { $0.book == nil && ($0.duration ?? 0) > 180 }
-    guard let row, let duration = row.duration else { return nil }
-    let chapters = try? await library.currentEpisode(row.id)?.chapters
-    return .own(row, duration: duration, chapters: (chapters ?? []).filter { $0.start < duration })
+    // Too short a one has nothing to zoom into.
+    let row = (ticked.compactMap { latest[$0] } + others).first { $0.book == nil && $0.duration.map { $0 > 180 } ?? true }
+    guard let row else { return nil }
+    let chapters = (try? await library.currentEpisode(row.id)?.chapters) ?? []
+    // Not every feed says how long it is («Радио-Т» does not): for the scripts about so long. The player finds out by itself.
+    let guess = max(row.byteCount.map { Double($0) / 16_000 } ?? 3600, (chapters.last?.start ?? 0) * 1.1, 600)
+    let duration = row.duration ?? guess
+    return .own(row, duration: duration, chapters: chapters.filter { $0.start < duration })
   }
 }

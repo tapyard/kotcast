@@ -149,6 +149,8 @@ enum PlayerFit: Equatable {
 
 extension EnvironmentValues {
   @Entry var isTight = false
+  /// In a `PlayerCard`: less room for a long title.
+  @Entry var isOnShowPaper = false
   /// Below the tools of the player: smaller titles, larger targets.
   @Entry var isInPlayer = false
 }
@@ -157,7 +159,7 @@ extension EnvironmentValues {
 public struct PlayerHeader<Details: View>: View {
   @Environment(\.theme) private var theme
   @Environment(\.isTight) private var isTight
-  @Environment(\.isShow) private var isShow
+  @Environment(\.isOnShowPaper) private var isOnShowPaper
   @Environment(\.dynamicTypeSize) private var typeSize
   private let title: String
   private let show: String
@@ -184,7 +186,7 @@ public struct PlayerHeader<Details: View>: View {
       ShowLine(
         show: show, cover: cover, coverSide: isTight ? 46 : 62, isWide: true, isTight: isTight, details: { details }, action: openShow)
       Button(action: openEpisode) {
-        Words(title: title).textRole(isTight ? .section : .player).multilineTextAlignment(.leading).lineLimit(isShow ? 2 : 3)
+        Words(title: title).textRole(isTight ? .section : .player).multilineTextAlignment(.leading).lineLimit(isOnShowPaper ? 2 : 3)
           .frame(maxWidth: .infinity, minHeight: 52, alignment: .leading)
           .contentShape(.rect)
       }

@@ -289,22 +289,6 @@
         }
       }
     },
-    "Kotcast играет то, что уже на телефоне, и догружает остальное, как только вернётся сеть. Перезапускать ничего не нужно." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Kotcast plays what’s already on your phone and downloads the rest as soon as you’re back online. Nothing to restart."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Kotcast играет то, что уже на телефоне, и догружает остальное, как только вернётся сеть. Перезапускать ничего не нужно."
-          }
-        }
-      }
-    },
     "Kotcast на другом iPhone" : {
       "localizations" : {
         "en" : {
@@ -3106,22 +3090,6 @@
         }
       }
     },
-    "Звук не пропадёт даже в лифте" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Keeps playing, even in an elevator"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Звук не пропадёт даже в лифте"
-          }
-        }
-      }
-    },
     "Здесь будут ваши подкасты." : {
       "localizations" : {
         "en" : {
@@ -3343,6 +3311,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Изменить адрес"
+          }
+        }
+      }
+    },
+    "Изменить скорость" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Change the Speed"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Изменить скорость"
           }
         }
       }
@@ -6561,6 +6545,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Пользователь"
+          }
+        }
+      }
+    },
+    "Попробовать со звуком" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Try It with Sound"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Попробовать со звуком"
           }
         }
       }

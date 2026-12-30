@@ -85,7 +85,6 @@
       case .tools: GalleryPage { TranscriptStatesGallery() }
       case .shows:
         GalleryPage {
-          PlayerShow(.offline, episode: .invented, isRunning: true).frame(height: 400)
           PlayerShow(.transcript, episode: .invented, isRunning: true).frame(height: 360)
           PlayerShow(.sound, episode: .invented, isRunning: true).frame(height: 400)
         }

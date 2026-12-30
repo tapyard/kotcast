@@ -6,16 +6,12 @@ import SwiftUI
 /// It takes the room it gets and keeps the usual size of its text. VoiceOver passes by: what it shows must stand in words beside it.
 public struct PlayerShow: View {
   public enum Scene: Sendable {
-    /// The network goes away and comes back; the sound goes on.
-    case offline
     /// Words are found in the transcript, and the phrase goes into the note.
     case transcript
     /// Another speed and pitch, kept for the podcast; then a place is found on the zoomed track.
     case sound
   }
 
-  @Environment(\.theme) private var theme
-  @Environment(\.metrics) private var metrics
   @Environment(\.accessibilityReduceMotion) private var reduceMotion
   private let scene: Scene
   private let episode: Episode
@@ -31,33 +27,55 @@ public struct PlayerShow: View {
   }
 
   public var body: some View {
-    GeometryReader { area in
-      let scale = min(1, area.size.height / (scene.height + (episode.title.count > 25 ? 28 : 0)), area.size.width / 330)
-      Group {
-        switch scene {
-        case .offline: OfflineScene(episode: episode, isRunning: isRunning && !reduceMotion)
-        case .transcript:
-          #if canImport(UIKit)
-            TranscriptScene(isRunning: isRunning && !reduceMotion)
-          #endif
-        case .sound: SoundScene(episode: episode, isRunning: isRunning && !reduceMotion)
-        }
+    PlayerCard(scene, title: episode.title) {
+      switch scene {
+      case .transcript:
+        #if canImport(UIKit)
+          TranscriptScene(isRunning: isRunning && !reduceMotion)
+        #endif
+      case .sound: SoundScene(episode: episode, isRunning: isRunning && !reduceMotion)
       }
-      .frame(width: area.size.width / max(scale, 0.1), height: area.size.height / max(scale, 0.1))
-      .scaleEffect(scale)
-      .frame(width: area.size.width, height: area.size.height)
+    }
+    .environment(\.isShow, true)
+    .allowsHitTesting(false)
+    .accessibilityHidden(true)
+  }
+}
+
+/// The paper on which a `PlayerShow` plays, or the components of the player themselves. It takes the room it gets, keeps the usual size of
+/// its text and makes everything smaller when there is little room.
+public struct PlayerCard<Content: View>: View {
+  @Environment(\.theme) private var theme
+  @Environment(\.metrics) private var metrics
+  private let height: CGFloat
+  private let content: Content
+
+  /// - Parameters:
+  ///   - scene: what is in it: how much room it needs.
+  ///   - title: of the episode.
+  public init(_ scene: PlayerShow.Scene, title: String, @ViewBuilder content: () -> Content) {
+    height = scene.height + (title.count > 25 ? 28 : 0)
+    self.content = content()
+  }
+
+  public var body: some View {
+    GeometryReader { area in
+      let scale = min(1, area.size.height / height, area.size.width / 330)
+      Group { content }
+        .frame(width: area.size.width / max(scale, 0.1), height: area.size.height / max(scale, 0.1))
+        .scaleEffect(scale)
+        .frame(width: area.size.width, height: area.size.height)
     }
     .foregroundStyle(.ink)
     .tint(Paint(name: .accent))
     .clipShape(theme.rounded(metrics.card))
     .plate(.page, metrics.card, hasShadow: true)
     // The frame of the drawn themes is under the scene; the shadow is only that of the paper, not of all that lies on it.
-    .overlay { theme.rounded(metrics.card).strokeBorder(theme.isDrawn ? .frame : .line, lineWidth: theme == .pixel ? 2 : 1) }
+    .overlay { theme.rounded(metrics.card).strokeBorder(theme.isDrawn ? .frame : .line, lineWidth: theme == .pixel ? 2 : 1).allowsHitTesting(false) }
     .background { if !theme.isDrawn { theme.rounded(metrics.card).fill(.page).shadow(color: .black.opacity(0.1), radius: 14, y: 5) } }
     .dynamicTypeSize(.large)
-    .environment(\.isShow, true)
-    .allowsHitTesting(false)
-    .accessibilityHidden(true)
+    .environment(\.isOnShowPaper, true)
+    .environment(\.isTight, true)
   }
 }
 
@@ -65,9 +83,8 @@ extension PlayerShow.Scene {
   /// Less than this makes everything smaller.
   fileprivate var height: CGFloat {
     switch self {
-    case .offline: 392
     case .transcript: 330
-    case .sound: 372
+    case .sound: 412
     }
   }
 }
@@ -126,13 +143,13 @@ extension PlayerShow {
     /// One that does not exist: no podcast is used without its authors.
     @MainActor public static var invented: Episode {
       Episode(
-        title: String(localized: "Как лифт изменил города", bundle: .module), show: String(localized: "Городские истории", bundle: .module),
+        title: String(localized: "Как свет изменил города", bundle: .module), show: String(localized: "Городские истории", bundle: .module),
         cover: house, duration: 2520,
         chapters: [
           ChapterItem(start: 0, title: String(localized: "С чего всё началось", bundle: .module)),
-          ChapterItem(start: 372, title: String(localized: "Дом без лифта", bundle: .module)),
-          ChapterItem(start: 880, title: String(localized: "Первый лифт с тормозом", bundle: .module)),
-          ChapterItem(start: 1374, title: String(localized: "Гонка небоскрёбов", bundle: .module)),
+          ChapterItem(start: 372, title: String(localized: "Город без света", bundle: .module)),
+          ChapterItem(start: 880, title: String(localized: "Первые фонари", bundle: .module)),
+          ChapterItem(start: 1374, title: String(localized: "Ночная жизнь", bundle: .module)),
           ChapterItem(start: 2010, title: String(localized: "Вопросы слушателей", bundle: .module)),
         ])
     }
@@ -163,7 +180,7 @@ extension PlayerShow {
 }
 
 extension PlayerShow.Episode {
-  /// A house in the evening, with its lift.
+  /// A house in the evening, with light in its windows.
   @MainActor fileprivate static let house = CoverArt(
     Image(size: CGSize(width: 180, height: 180), opaque: true) { context in
       let all = CGRect(x: 0, y: 0, width: 180, height: 180)
@@ -175,13 +192,11 @@ extension PlayerShow.Episode {
       context.fill(Path(CGRect(x: 126, y: 84, width: 46, height: 96)), with: .color(wall.opacity(0.75)))
       context.fill(Path(CGRect(x: 48, y: 40, width: 84, height: 140)), with: .color(wall))
       for floor in 0..<6 {
-        for window in 0..<3 where (floor * 2 + window) % 4 != 1 {
-          let x: CGFloat = window == 2 ? 112 : 56 + CGFloat(window) * 16
+        for window in 0..<4 where (floor * 2 + window) % 5 != 1 {
+          let x = 58 + CGFloat(window) * 18.5
           context.fill(Path(CGRect(x: x, y: 52 + CGFloat(floor) * 21, width: 9, height: 11)), with: .color(light))
         }
       }
-      context.fill(Path(CGRect(x: 90, y: 40, width: 15, height: 140)), with: .color(.white.opacity(0.16)))
-      context.fill(Path(CGRect(x: 90, y: 72, width: 15, height: 22)), with: .color(.white))
     })
 }
 
@@ -231,91 +246,6 @@ private struct Playing: ViewModifier {
 /// Throws when the scene is left.
 @MainActor private func pause(_ seconds: Double) async throws { try await Task.sleep(for: .seconds(seconds)) }
 
-// MARK: - Without a network
-
-/// A moment of the first scene, `time` seconds after its beginning. The sound goes by faster than it would.
-struct OfflineMoment: Equatable {
-  enum Network: Equatable { case there, gone, back }
-
-  static let length = 11.5
-  /// Of the whole episode.
-  var share: Double
-  var loaded: Double
-  var network: Network
-
-  init(at time: Double) {
-    let (gone, back) = (2.4, 6.4)
-    network = time < gone ? .there : time < back ? .gone : .back
-    share = 0.22 + time * 0.0167
-    let before = 0.33 + min(time, gone) * 0.05
-    loaded = min(1, before + max(0, time - back) * 0.17)
-  }
-
-  var download: DownloadState {
-    network == .gone ? .waitingForNetwork(loaded) : loaded < 1 ? .loading(loaded) : .downloaded
-  }
-}
-
-private struct OfflineScene: View {
-  var episode: PlayerShow.Episode
-  var isRunning: Bool
-  @State private var moment = OfflineMoment(at: 4.5)
-
-  var body: some View {
-    VStack(spacing: 0) {
-      NetworkSign(network: moment.network).padding(.bottom, 12)
-      EpisodeOfShow(episode: episode)
-      Timeline(episode.timeline(at: moment.share * episode.duration, loaded: moment.loaded), seek: { _ in }, returnToFlag: {})
-      DownloadStatus(moment.download).frame(maxWidth: .infinity, minHeight: 44)
-      TransportRow(isPlaying: true, rate: 1, openSpeed: {}, back: {}, toggle: {}, forward: {})
-    }
-    .environment(\.isTight, true)
-    .padding(.horizontal, 24)
-    .modifier(
-      Playing(isRunning: isRunning) {
-        moment = OfflineMoment(at: 0)
-      } still: {
-        moment = OfflineMoment(at: 4.5)
-      } script: {
-        let start = ContinuousClock.now
-        while true {
-          let time = (ContinuousClock.now - start) / .seconds(1)
-          guard time < OfflineMoment.length else { return }
-          moment = OfflineMoment(at: time)
-          try await pause(0.04)
-        }
-      })
-  }
-}
-
-/// What the scene is about, over the player.
-private struct NetworkSign: View {
-  @Environment(\.accessibilityReduceMotion) private var reduceMotion
-  var network: OfflineMoment.Network
-
-  var body: some View {
-    let isGone = network == .gone
-    HStack(spacing: 6) {
-      TextIcon(isGone ? .close : .check, size: isGone ? 12 : 15)
-      Text(text)
-    }
-    .textRole(.smallStrong)
-    .foregroundStyle(isGone ? .page : .accent)
-    .padding(.horizontal, 14)
-    .frame(height: 34)
-    .plate(isGone ? .ink : .wash, in: Capsule())
-    .animation(reduceMotion ? nil : .easeOut(duration: 0.2), value: network)
-  }
-
-  private var text: LocalizedStringResource {
-    switch network {
-    case .there: LocalizedStringResource("Сеть есть", bundle: .module)
-    case .gone: LocalizedStringResource("Вы в лифте, сети нет", bundle: .module)
-    case .back: LocalizedStringResource("Сеть вернулась", bundle: .module)
-    }
-  }
-}
-
 // MARK: - The transcript
 
 #if canImport(UIKit)
@@ -329,7 +259,7 @@ private struct NetworkSign: View {
     @State private var press: Bool?
     @State private var isSaved = false
 
-    private static let word = String(localized: "небоскрёб", bundle: .module)
+    private static let word = String(localized: "фонарь", bundle: .module)
     private static let found = 6
 
     var body: some View {
@@ -436,16 +366,16 @@ private struct NetworkSign: View {
       })
 
     private static let phrases: [TranscriptPhrase] = [
-      (1, String(localized: "До лифта верхние этажи сдавали дешевле всех.", bundle: .module)),
-      (2, String(localized: "То есть пентхаус был чердаком для бедных?", bundle: .module)),
-      (1, String(localized: "Именно. Кому охота пешком на шестой, да ещё с углём?", bundle: .module)),
-      (2, String(localized: "А потом появился лифт.", bundle: .module)),
-      (1, String(localized: "Лифт с тормозом. Старых люди боялись: оборвётся трос – и всё.", bundle: .module)),
-      (2, String(localized: "И вид из окна вдруг стал стоить денег.", bundle: .module)),
-      (1, String(localized: "Да, дом перевернулся. Без лифта не было бы ни одного небоскрёба.", bundle: .module)),
-      (2, String(localized: "Выходит, самый важный транспорт в городе ездит вверх и вниз.", bundle: .module)),
-      (1, String(localized: "И он до сих пор самый безопасный.", bundle: .module)),
-      (2, String(localized: "Давайте теперь о том, кто его придумал.", bundle: .module)),
+      (1, String(localized: "Раньше город засыпал вместе с солнцем.", bundle: .module)),
+      (2, String(localized: "То есть вечером никто не гулял?", bundle: .module)),
+      (1, String(localized: "Гуляли, но на ощупь. Богатые нанимали провожатого с факелом.", bundle: .module)),
+      (2, String(localized: "А потом пришли фонарщики.", bundle: .module)),
+      (1, String(localized: "Да, каждый вечер с лестницей и огнём, улица за улицей.", bundle: .module)),
+      (2, String(localized: "И люди впервые вышли просто пройтись.", bundle: .module)),
+      (1, String(localized: "Именно. Один фонарь на углу менял жизнь целого квартала.", bundle: .module)),
+      (2, String(localized: "Выходит, ночную жизнь придумали инженеры.", bundle: .module)),
+      (1, String(localized: "И лавочники: витрины теперь работали допоздна.", bundle: .module)),
+      (2, String(localized: "Давайте теперь о том, кто всё это придумал.", bundle: .module)),
     ].enumerated().map { TranscriptPhrase(start: Double($0.offset) * 5, text: $0.element.1, voice: $0.element.0) }
   }
 #endif
@@ -486,7 +416,6 @@ private struct SoundScene: View {
         row = $0
       }
     }
-    .environment(\.isTight, true)
     .padding(.horizontal, 24)
     .frame(maxWidth: .infinity, maxHeight: .infinity)
     .overlay(alignment: .topLeading) {

@@ -116,20 +116,7 @@ struct TimelineTests {
   }
 }
 
-/// The first scene of `PlayerShow`: the sound never comes to where nothing is on the phone.
-@Test func theShowWithoutANetworkNeverRunsDry() {
-  var last = OfflineMoment(at: 0)
-  for step in 0...Int(OfflineMoment.length * 10) {
-    let now = OfflineMoment(at: Double(step) / 10)
-    #expect(now.share < now.loaded - 0.05)
-    #expect(now.loaded >= last.loaded)
-    if now.network == .gone, last.network == .gone { #expect(now.loaded == last.loaded) }
-    last = now
-  }
-  #expect(last.download == .downloaded)
-}
-
-/// The finger of the last scene comes to rest on the beginning of a chapter, on the track of a short episode and of a long one.
+/// The finger of `PlayerShow(.sound)` comes to rest on the beginning of a chapter, on the track of a short episode and of a long one.
 @Test(arguments: [1500.0, 2520, 12_000]) func theFingerOfTheShowFindsAChapter(duration: Double) {
   let chapter = duration * 0.6
   let episode = PlayerShow.Episode(

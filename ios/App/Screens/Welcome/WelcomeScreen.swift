@@ -60,7 +60,11 @@ private struct ValuePage: View {
       // What was chosen is being added: there is no way back to it.
       back: welcome.slide > 0 ? { welcome.slide -= 1 } : nil, skip: goOn
     ) {
-      WelcomeSlides(Self.slides, episode: episode, selection: $welcome.slide)
+      WelcomeSlides(Self.slides, episode: episode, selection: $welcome.slide, isLive: welcome.isLive) { _ in
+        if case .own(let row, _, _) = welcome.shown { LivePlayer(row: row) }
+      } below: { scene in
+        if scene == .sound { TryButton(welcome: welcome) }
+      }
     } actions: {
       // «Дальше» in the player is what comes after an episode.
       ActionButton(LocalizedStringResource("Дальше.welcome", defaultValue: "Дальше"), kind: .primary, isWide: true) {
@@ -89,14 +93,11 @@ private struct ValuePage: View {
 
   private static let slides = [
     WelcomeSlide(
-      .offline, title: "Звук не пропадёт даже в лифте",
-      text: "Kotcast играет то, что уже на телефоне, и догружает остальное, как только вернётся сеть. Перезапускать ничего не нужно."),
+      .sound, title: "Свой звук для каждого подкаста",
+      text: "Скорость и высота голоса запоминаются отдельно. А задержите палец на дорожке – она приблизится, и вы попадёте точно в нужное место."),
     WelcomeSlide(
       .transcript, title: "Найдите любую фразу выпуска",
       text: "Расшифровка делается прямо на iPhone и разделяет текст по голосам ведущих. Нужное место сохраните в заметку."),
-    WelcomeSlide(
-      .sound, title: "Свой звук для каждого подкаста",
-      text: "Скорость и высота голоса запоминаются отдельно. А задержите палец на дорожке – она приблизится, и вы попадёте точно в нужное место."),
   ]
 }
 

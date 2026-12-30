@@ -137,7 +137,7 @@ private struct BookLeft: View {
   }
 }
 
-private struct PlayerTimeline: View {
+struct PlayerTimeline: View {
   var id: EpisodeID
   @Environment(AppModel.self) private var app
   @State private var levels: [Float?] = []
@@ -171,7 +171,7 @@ private struct DownloadLine: View {
 }
 
 /// «Продолжим с 33:18, когда появится связь.»
-private struct WaitingNote: View {
+struct WaitingNote: View {
   @Environment(AppModel.self) private var app
   @State private var isShown = false
 

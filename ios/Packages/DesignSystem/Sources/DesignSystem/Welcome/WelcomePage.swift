@@ -266,20 +266,33 @@ public struct WelcomeSlide {
 }
 
 /// Slides beside each other, moved by a finger or by `selection`: the player at work, the words below it, a dot for each.
-public struct WelcomeSlides: View {
+public struct WelcomeSlides<Live: View, Below: View>: View {
   @Environment(\.accessibilityReduceMotion) private var reduceMotion
   private let slides: [WelcomeSlide]
   private let episode: PlayerShow.Episode?
+  private let isLive: Bool
+  private let live: (PlayerShow.Scene) -> Live
+  private let below: (PlayerShow.Scene) -> Below
   @Binding private var selection: Int
   @State private var position = ScrollPosition(idType: Int.self)
   /// The slide that takes most of the width.
   @State private var inFront: Int?
   @State private var isMovedByFinger = false
 
-  /// - Parameter episode: what the player plays; `nil` while it is still looked for.
-  public init(_ slides: [WelcomeSlide], episode: PlayerShow.Episode?, selection: Binding<Int>) {
+  /// - Parameters:
+  ///   - episode: what the player plays; `nil` while it is still looked for.
+  ///   - isLive: `live` stands in place of the scripts, but not of `.transcript`, which has a text of its own.
+  ///   - live: the components of the player with a real sound behind them, for the same paper.
+  ///   - below: between the player and the words, an `ActionButton` or nothing.
+  public init(
+    _ slides: [WelcomeSlide], episode: PlayerShow.Episode?, selection: Binding<Int>, isLive: Bool,
+    @ViewBuilder live: @escaping (PlayerShow.Scene) -> Live, @ViewBuilder below: @escaping (PlayerShow.Scene) -> Below
+  ) {
     self.slides = slides
     self.episode = episode
+    self.isLive = isLive
+    self.live = live
+    self.below = below
     _selection = selection
   }
 
@@ -288,7 +301,12 @@ public struct WelcomeSlides: View {
       ScrollView(.horizontal, showsIndicators: false) {
         HStack(spacing: 0) {
           ForEach(slides.indices, id: \.self) { index in
-            Slide(slide: slides[index], episode: episode, isShown: index == selection)
+            let scene = slides[index].scene
+            Slide(slide: slides[index], episode: episode, isShown: index == selection, isLive: isLive && scene != .transcript) {
+              live(scene)
+            } below: {
+              below(scene)
+            }
               .containerRelativeFrame(.horizontal)
               .accessibilityHidden(index != selection)
           }
@@ -344,10 +362,13 @@ public struct WelcomeSlides: View {
 }
 
 /// The player gets what the words leave of the height; with large text all of it scrolls.
-private struct Slide: View {
+private struct Slide<Live: View, Below: View>: View {
   var slide: WelcomeSlide
   var episode: PlayerShow.Episode?
   var isShown: Bool
+  var isLive: Bool
+  @ViewBuilder var live: Live
+  @ViewBuilder var below: Below
   @Environment(\.metrics) private var metrics
   @State private var words: CGFloat = 0
 
@@ -356,17 +377,30 @@ private struct Slide: View {
       ScrollView {
         VStack(alignment: .leading, spacing: 20) {
           ZStack {
-            if let episode { PlayerShow(slide.scene, episode: episode, isRunning: isShown).transition(.opacity) } else { LoadingState(height: 0) }
+            if let episode {
+              if isLive {
+                PlayerCard(slide.scene, title: episode.title) { live }.transition(.opacity)
+              } else {
+                // Another episode begins the script anew.
+                PlayerShow(slide.scene, episode: episode, isRunning: isShown).id(episode.title).transition(.opacity)
+              }
+            } else {
+              LoadingState(height: 0)
+            }
           }
-          .animation(.easeOut(duration: 0.3), value: episode == nil)
+          .animation(.easeOut(duration: 0.3), value: episode?.title)
+          .animation(.easeOut(duration: 0.3), value: isLive)
           .frame(maxWidth: .infinity)
           .frame(height: min(max(area.size.height - words - 32, 210), 460))
-          WelcomeTitle(slide.title, text: slide.text)
-            .onGeometryChange(for: CGFloat.self) {
-              $0.size.height
-            } action: {
-              words = $0
-            }
+          VStack(alignment: .leading, spacing: 20) {
+            below
+            WelcomeTitle(slide.title, text: slide.text)
+          }
+          .onGeometryChange(for: CGFloat.self) {
+            $0.size.height
+          } action: {
+            words = $0
+          }
         }
         .padding(.top, 4)
         // Inside, or the shadow of the player would be cut.

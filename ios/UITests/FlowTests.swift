@@ -88,12 +88,10 @@ import XCTest
     app.buttons.matching(NSPredicate(format: "label CONTAINS 'Радио-Т'")).firstMatch.tap()
     press("Подписаться на 2 подкаста")
 
-    see("Звук не пропадёт даже в лифте")
-    press("Дальше")
-    see("Найдите любую фразу выпуска")
+    see("Свой звук для каждого подкаста")
     // The slides also follow a finger.
     app.swipeLeft()
-    see("Свой звук для каждого подкаста")
+    see("Найдите любую фразу выпуска")
     press("Дальше")
 
     see("Сейчас вы не в сети Wi-Fi")
@@ -104,6 +102,36 @@ import XCTest
     XCTAssertTrue(button("Любая сеть").waitForExistence(timeout: 20))
     XCTAssertTrue(button("Любая сеть").isSelected)
     XCTAssertFalse(button("Начать").exists)
+  }
+
+  /// The slides with the player itself: a sound, a speed that is kept, a place found by finger.
+  func testTheSlidesPlayTheEpisodeOfTheListener() throws {
+    continueAfterFailure = false
+    app = try DemoApp(["welcome-own"], arguments: ["-demo-welcome"]).app
+    press("Попробовать со звуком")
+    XCTAssertTrue(app.buttons["Пауза"].firstMatch.waitForExistence(timeout: 20))
+    waitUntil("it plays") { self.place > 1 }
+    press("Изменить скорость")
+    let wheel = app.otherElements.matching(NSPredicate(format: "label == 'Скорость' AND value == '1×'")).firstMatch
+    XCTAssertTrue(wheel.waitForExistence(timeout: 20))
+    wheel.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.7)).tap()
+    press("Закрыть")
+    see("Запомнить 1,1× для «Радио-Т»?")
+    press("Запомнить")
+
+    // A finger on the track does not turn the page.
+    waitUntil("the player") { self.timeline.isHittable }
+    let start = timeline.coordinate(withNormalizedOffset: CGVector(dx: 0.2, dy: 0.5))
+    let end = timeline.coordinate(withNormalizedOffset: CGVector(dx: 0.7, dy: 0.5))
+    start.press(forDuration: 0.05, thenDragTo: end)
+    waitUntil("the place under the finger") { self.place > 3600 }
+    see("Свой звук для каждого подкаста")
+    press("Дальше")
+    see("Найдите любую фразу выпуска")
+    press("Дальше")
+    press("Только по Wi-Fi")
+    // It is in the player of the app.
+    XCTAssertTrue(app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Радио-Т 1043'")).firstMatch.waitForExistence(timeout: 20))
   }
 
   /// The list of another app: the picker of the system comes, and what is in the file.
@@ -119,7 +147,7 @@ import XCTest
     see("Почти всё на месте")
     see("Не удалось добавить: 1 подкаст")
     press("Продолжить")
-    see("Звук не пропадёт даже в лифте")
+    see("Свой звук для каждого подкаста")
     press("Пропустить")
     see("Пусть новые выпуски загружаются сами")
     XCTAssertFalse(app.staticTexts["Сейчас вы не в сети Wi-Fi"].exists)
