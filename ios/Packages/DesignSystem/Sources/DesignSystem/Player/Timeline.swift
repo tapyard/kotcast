@@ -32,6 +32,8 @@ public struct Timeline: View {
   /// The point of the track that stays where it is while it zooms in and back out; kept until the next zoom.
   @State private var zoomAnchor = UnitPoint.center
   @Environment(\.accessibilityReduceMotion) private var reduceMotion
+  /// A finger of `PlayerShow`: it does here all that a real one does.
+  @Environment(\.showHand) private var hand
 
   private struct Zoom: Equatable {
     var start: TimeInterval
@@ -129,28 +131,11 @@ public struct Timeline: View {
       report()
     }
     .onPan(.horizontal, isEnabled: data.duration != nil) { value in
-      isDragging = true
-      fingerX = min(max(value.location.x, 0), width)
-      if abs(value.location.x - restX) > Self.rest {
-        restX = value.location.x
-        moves += 1
-      }
-      if let zoom, let duration = data.duration {
-        let time = TimelineGeometry.time(atX: fingerX, start: zoom.start, span: zoom.span, width: width, duration: duration)
-        // The starts of the chapters and the place of the flag.
-        let starts = data.chapters.map { $0 * duration } + (data.flag.map { [$0] } ?? [])
-        finger = TimelineGeometry.stuck(time, to: starts, within: zoom.span * Double(Self.stickiness / max(width, 1))) / duration
-      } else if let duration = data.duration {
-        // The place of the flag holds the finger, as on the zoomed track.
-        let time = TimelineGeometry.time(at: TimelineGeometry.share(at: value.location.x, width: width), in: duration)
-        let reach = duration * Double(Self.stickiness / max(width, 1))
-        finger = TimelineGeometry.stuck(time, to: data.flag.map { [$0] } ?? [], within: reach) / duration
-      }
+      touch(at: value.location.x)
     } ended: { value in
-      isDragging = false
-      zoom = nil
-      if value == nil { finger = nil } else { report() }
+      letGo(isTaken: value == nil)
     }
+    .onChange(of: hand) { if let hand { touch(at: CGFloat(hand) * width) } else if isDragging { letGo() } }
     .task(id: moves) {
       // The finger has rested for a second: the track zooms in around it.
       guard isDragging, zoom == nil, let duration = data.duration, width > 0 else { return }
@@ -164,7 +149,7 @@ public struct Timeline: View {
       withTransaction(instantly) { zoomAnchor = UnitPoint(x: TimelineGeometry.zoomAnchor(start: start, span: span, duration: duration), y: 0.5) }
       zoom = Zoom(start: start, span: span)
     }
-    .sensoryFeedback(.impact(weight: .light), trigger: zoom != nil) { !$0 && $1 }
+    .sensoryFeedback(.impact(weight: .light), trigger: zoom != nil) { !$0 && $1 && hand == nil }
     .accessibilityElement()
     .accessibilityLabel(Text("Позиция", bundle: .module))
     .accessibilityValue(Text(verbatim: spokenPlace))
@@ -187,7 +172,37 @@ public struct Timeline: View {
       Color.clear.frame(height: 0).overlay(alignment: .bottomLeading) { bubble }.offset(y: isCompact ? 4 : -6)
         .animation(.easeOut(duration: 0.12), value: isDragging)
     }
-    .sensoryFeedback(trigger: fingerChapter) { old, new in old != nil && new != nil ? .selection : nil }
+    .sensoryFeedback(trigger: fingerChapter) { old, new in old != nil && new != nil && hand == nil ? .selection : nil }
+    .overlay(alignment: .leading) { if hand != nil { ShowFinger(isDown: true).offset(x: fingerX - ShowFinger.side / 2) } }
+  }
+
+  /// The finger is on the track, `x` from its left edge.
+  private func touch(at x: CGFloat) {
+    guard let duration = data.duration else { return }
+    isDragging = true
+    fingerX = min(max(x, 0), width)
+    if abs(x - restX) > Self.rest {
+      restX = x
+      moves += 1
+    }
+    if let zoom {
+      let time = TimelineGeometry.time(atX: fingerX, start: zoom.start, span: zoom.span, width: width, duration: duration)
+      // The starts of the chapters and the place of the flag.
+      let starts = data.chapters.map { $0 * duration } + (data.flag.map { [$0] } ?? [])
+      finger = TimelineGeometry.stuck(time, to: starts, within: zoom.span * Double(Self.stickiness / max(width, 1))) / duration
+    } else {
+      // The place of the flag holds the finger, as on the zoomed track.
+      let time = TimelineGeometry.time(at: TimelineGeometry.share(at: x, width: width), in: duration)
+      let reach = duration * Double(Self.stickiness / max(width, 1))
+      finger = TimelineGeometry.stuck(time, to: data.flag.map { [$0] } ?? [], within: reach) / duration
+    }
+  }
+
+  /// `isTaken`: the system took the touch away, nothing is chosen.
+  private func letGo(isTaken: Bool = false) {
+    isDragging = false
+    zoom = nil
+    if isTaken { finger = nil } else { report() }
   }
 
   /// The chapter under the finger while it drags.

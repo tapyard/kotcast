@@ -47,7 +47,8 @@ struct TransferPage: View {
   }
 }
 
-private struct WorkStatus: View {
+/// «Добавляем подкасты · 3 из 23», also in the first launch.
+struct WorkStatus: View {
   var work: TransferState.Work
 
   var body: some View {

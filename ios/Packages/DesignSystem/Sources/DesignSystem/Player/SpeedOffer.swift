@@ -40,6 +40,7 @@ struct SpeedOfferBubble: View {
   @Environment(\.accessibilityVoiceOverEnabled) private var voiceOver
   @Environment(\.accessibilitySwitchControlEnabled) private var switchControl
   @Environment(\.dynamicTypeSize) private var typeSize
+  @Environment(\.isShow) private var isShow
   @AccessibilityFocusState private var isFocused: Bool
   var offer: SpeedOffer
   /// From the left edge.
@@ -74,6 +75,7 @@ struct SpeedOfferBubble: View {
     .accessibilityElement(children: .contain)
     .accessibilityAction(.escape, offer.dismiss)
     .task {
+      if isShow { return }
       if voiceOver || switchControl {
         isFocused = true
       } else if !typeSize.isAccessibilitySize {

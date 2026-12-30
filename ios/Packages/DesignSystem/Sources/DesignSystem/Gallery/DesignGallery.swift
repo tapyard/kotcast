@@ -13,6 +13,8 @@
       case sheet, chapters, link, confirmation, toast
       case player, flag, waiting, bare, speed, loaded, timeline
       case tools, transcript, reader
+      /// Of the first launch: the player that moves by itself.
+      case shows
     }
 
     private let theme: Theme
@@ -81,6 +83,12 @@
       case .icons: GalleryPage { IconsGallery() }
       case .cat: GalleryPage { CatGallery() }
       case .tools: GalleryPage { TranscriptStatesGallery() }
+      case .shows:
+        GalleryPage {
+          PlayerShow(.offline, episode: .invented, isRunning: true).frame(height: 400)
+          PlayerShow(.transcript, episode: .invented, isRunning: true).frame(height: 360)
+          PlayerShow(.sound, episode: .invented, isRunning: true).frame(height: 400)
+        }
       #if canImport(UIKit)
         case .transcript: TranscriptGallery(isLong: false)
         case .reader: TranscriptGallery(isLong: true)

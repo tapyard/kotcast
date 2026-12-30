@@ -8,7 +8,30 @@ struct RootView: View {
 
   var body: some View {
     @Bindable var router = app.router
-    Shell(
+    ZStack {
+      if let welcome = app.welcome { WelcomeScreen(welcome: welcome).transition(.opacity) } else { shell(router).transition(.opacity) }
+    }
+    .animation(.easeInOut(duration: 0.35), value: app.welcome == nil)
+    .designSheet($router.sheet) { SheetPage(sheet: $0) }
+    .confirmation($router.confirmation)
+    .environment(\.theme, app.theme)
+    .environment(\.accent, app.accent)
+    .environment(\.skipSeconds, SkipSeconds(back: app.settings.skipSteps.back, forward: app.settings.skipSteps.forward))
+    .appearance(app.appearance)
+    .environment(\.coverViewer, app.coverViewer)
+    .onOpenURL { if $0.isFileURL { app.openFile($0) } }
+    .onChange(of: scenePhase, initial: true) {
+      #if DEBUG
+        if Demo.isInBackground { return }
+      #endif
+      app.scenePhaseChanged(to: scenePhase)
+      if scenePhase == .background { BackgroundRefresh.ask() }
+    }
+  }
+
+  private func shell(_ router: Router) -> some View {
+    @Bindable var router = router
+    return Shell(
       tabs: [
         TabItem(.new, "Новое", .waves), TabItem(.podcasts, "Подкасты", .podcasts), TabItem(.library, "Библиотека", .shelf),
       ],
@@ -37,21 +60,6 @@ struct RootView: View {
         RoutePage(route: $0)
       }
       .onAppear { app.playback.showPlayer() }
-    }
-    .designSheet($router.sheet) { SheetPage(sheet: $0) }
-    .confirmation($router.confirmation)
-    .environment(\.theme, app.theme)
-    .environment(\.accent, app.accent)
-    .environment(\.skipSeconds, SkipSeconds(back: app.settings.skipSteps.back, forward: app.settings.skipSteps.forward))
-    .appearance(app.appearance)
-    .environment(\.coverViewer, app.coverViewer)
-    .onOpenURL { if $0.isFileURL { app.openFile($0) } }
-    .onChange(of: scenePhase, initial: true) {
-      #if DEBUG
-        if Demo.isInBackground { return }
-      #endif
-      app.scenePhaseChanged(to: scenePhase)
-      if scenePhase == .background { BackgroundRefresh.ask() }
     }
   }
 

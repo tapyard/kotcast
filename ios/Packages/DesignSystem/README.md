@@ -84,5 +84,12 @@ and VoiceOver are handled inside. Colors: `.foregroundStyle(.ink)`, `.muted`, `.
 - `ReaderDock(data, isPlaying:note:follow:…)`: reads the position, so a view of its own. `TranscriptStatus("Распознаём речь · 40%", share: 0.4)`: the work in words with a bar.
 - A toast with a button: `Shell(toastAction: ToastAction("Открыть", icon: .notes) { … })`.
 
+## First launch
+- `WelcomePage(steps: [1, 0.5, 0], place:back:skip:) { … } actions: { ActionButton(…, isWide: true) { … } }`: a page in place of `Shell`; how much of each step is done, the buttons at the bottom. `.toasts($toast)` around the pages.
+- `WelcomeGreeting(name:title:text:) { Promises([…]); PromiseLink("Код открыт:", address:, url:) }` with `place: .bottom`; `WelcomeTitle("С чего начнём?", text:)` on the others.
+- `WelcomeSlides([WelcomeSlide(.offline, title:, text:)], episode:, selection: $slide)` with `place: .fills`; `episode: nil` while it is looked for. Each has a `PlayerShow(.offline, episode:, isRunning:)`: `Timeline`, `TransportRow`, `SpeedWheel`, `PitchSlider`, `TranscriptText`
+  as in the player, moved by a script over an episode of the listener or `PlayerShow.Episode.invented`; the transcript is always an invented one and says so. `showHand` is a finger on the `Timeline`, `isShow` keeps ticks and VoiceOver away. A change in one of these components is seen there too: look at `-gallery shows`.
+- `HintRow("Overcast", value: "OPML", hint:)` in a `Card`; `PickShowRow(name:subtitle:cover:rank:isChosen:isLit:) { toggle }` in `EpisodeRows(…, hasFullLines: true)`; `CoverGrid(covers)`; `DoneRow("Подкасты", "23")` in `Rows`; `Hint(.globe, "Сейчас нет сети", text:)`.
+
 ## Texts
 `Format`: `clock` 33:18, `clockLeft` −2:12:09, `duration` 2 ч 45 мин, `spent` 15 мин, `left` осталось …, `spoken` 33 минуты 18 секунд, `size(bytes:)` 2,09 ГБ, `percent`, `rate` 1,5×, `gain` +3, `decibels` +3 дБ, `frequency` 2,5 кГц, `when` Сегодня, 9:26, `date`, `shortDate`, `plural(5, "выпуск", "выпуска", "выпусков", english: "episode")`, `smallSize(bytes:)` 12 КБ. Russian or English, as the app is shown.

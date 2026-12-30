@@ -11,6 +11,7 @@ import XCTest
   }
 
   private static let empty = ["-demo-empty"]
+  private static let welcome = ["-demo-welcome"]
   static let shots = [
     Shot(name: "first-launch", places: [], arguments: empty),
     Shot(name: "first-launch-podcasts", places: ["podcasts"], arguments: empty),
@@ -85,6 +86,11 @@ import XCTest
     Shot(name: "book-player", places: ["library", "book-player", "player"]),
     Shot(name: "sheet-book-parts", places: ["library", "book-far", "player", "book-parts"]),
     Shot(name: "book-queue", places: ["library", "queue"], arguments: ["-demo", "-demo-server"]),
+    // The first page and the slides never come to rest.
+    Shot(name: "welcome-move", places: ["welcome-move"], arguments: welcome),
+    Shot(name: "welcome-list", places: ["welcome-list"], arguments: welcome),
+    Shot(name: "welcome-pick", places: ["welcome-pick"], arguments: welcome),
+    Shot(name: "welcome-loads", places: ["welcome-loads"], arguments: welcome + ["-demo-net", "cellular"]),
   ]
 
   func testGlassLight() throws { try take("glass", isDark: false) }

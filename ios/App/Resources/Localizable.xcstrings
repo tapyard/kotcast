@@ -273,6 +273,54 @@
         }
       }
     },
+    "Kotcast заранее сохранит новое из подкастов, которые вы слушаете: не больше двух выпусков каждого. Час звука занимает около 60 МБ. Изменить выбор можно в настройках." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kotcast saves what’s new from the podcasts you listen to, up to two episodes of each. An hour of audio takes about 60 MB. You can change this in Settings."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kotcast заранее сохранит новое из подкастов, которые вы слушаете: не больше двух выпусков каждого. Час звука занимает около 60 МБ. Изменить выбор можно в настройках."
+          }
+        }
+      }
+    },
+    "Kotcast играет то, что уже на телефоне, и догружает остальное, как только вернётся сеть. Перезапускать ничего не нужно." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kotcast plays what’s already on your phone and downloads the rest as soon as you’re back online. Nothing to restart."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kotcast играет то, что уже на телефоне, и догружает остальное, как только вернётся сеть. Перезапускать ничего не нужно."
+          }
+        }
+      }
+    },
+    "Kotcast на другом iPhone" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kotcast on another iPhone"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kotcast на другом iPhone"
+          }
+        }
+      }
+    },
     "Kotcast расшифрует их по одному, в том числе без зарядки." : {
       "localizations" : {
         "en" : {
@@ -301,6 +349,38 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Kotcast расшифрует их по одному, только на зарядке."
+          }
+        }
+      }
+    },
+    "Profile → Settings → Import & Export OPML → Save file." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Profile → Settings → Import & Export OPML → Save file."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Profile → Settings → Import & Export OPML → Save file."
+          }
+        }
+      }
+    },
+    "Settings → User Data → Export Subscriptions → «Сохранить в Файлы»." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Settings → User Data → Export Subscriptions → Save to Files."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Settings → User Data → Export Subscriptions → «Сохранить в Файлы»."
           }
         }
       }
@@ -514,6 +594,22 @@
         }
       }
     },
+    "Без внутренних покупок" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No in-app purchases"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Без внутренних покупок"
+          }
+        }
+      }
+    },
     "Без зарядки расшифровка идёт, пока открыто приложение или играет выпуск. iPhone может нагреться и быстрее разрядиться. В режиме энергосбережения нужна зарядка." : {
       "localizations" : {
         "en" : {
@@ -542,6 +638,54 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Без лимита"
+          }
+        }
+      }
+    },
+    "Без платной подписки" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No paid plan"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Без платной подписки"
+          }
+        }
+      }
+    },
+    "Без регистрации" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No sign-up"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Без регистрации"
+          }
+        }
+      }
+    },
+    "Без рекламы" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No ads"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Без рекламы"
           }
         }
       }
@@ -1378,6 +1522,22 @@
         }
       }
     },
+    "Вы выбрали" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your Picks"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вы выбрали"
+          }
+        }
+      }
+    },
     "Вы подписались на %@" : {
       "localizations" : {
         "en" : {
@@ -1470,6 +1630,38 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Выбрать выпуск"
+          }
+        }
+      }
+    },
+    "Выбрать другой файл" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose Another File"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Выбрать другой файл"
+          }
+        }
+      }
+    },
+    "Выбрать подкасты заново" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pick Podcasts Instead"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Выбрать подкасты заново"
           }
         }
       }
@@ -1682,6 +1874,22 @@
         }
       }
     },
+    "Выпуски в истории" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Episodes in History"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Выпуски в истории"
+          }
+        }
+      }
+    },
     "Выпуски останутся, пока вы их не прослушаете." : {
       "localizations" : {
         "en" : {
@@ -1694,6 +1902,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Выпуски останутся, пока вы их не прослушаете."
+          }
+        }
+      }
+    },
+    "Где взять файл" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Where to Get the File"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Где взять файл"
           }
         }
       }
@@ -1794,12 +2018,44 @@
         }
       }
     },
+    "Готово, всё на месте" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "All set"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Готово, всё на месте"
+          }
+        }
+      }
+    },
     "Дальше" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Up Next"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Дальше"
+          }
+        }
+      }
+    },
+    "Дальше.welcome" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Next"
           }
         },
         "ru" : {
@@ -2146,6 +2402,22 @@
         }
       }
     },
+    "Если загружать только по Wi-Fi, новые выпуски будут ждать, пока она появится. На любой сети ждать не придётся, но расходуется мобильный трафик." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "If you download over Wi-Fi only, new episodes will wait until you’re connected. On any network there’s no waiting, but it uses cellular data."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Если загружать только по Wi-Fi, новые выпуски будут ждать, пока она появится. На любой сети ждать не придётся, но расходуется мобильный трафик."
+          }
+        }
+      }
+    },
     "Если очередь пуста, продолжим непрослушанным выпуском этого подкаста." : {
       "localizations" : {
         "en" : {
@@ -2334,6 +2606,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Загружать каждый новый выпуск."
+          }
+        }
+      }
+    },
+    "Загружать на любой сети" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Download on Any Network"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Загружать на любой сети"
           }
         }
       }
@@ -2658,6 +2946,22 @@
         }
       }
     },
+    "Загрузка начнётся, когда вернётся связь." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Downloads will start when you’re back online."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Загрузка начнётся, когда вернётся связь."
+          }
+        }
+      }
+    },
     "Загрузок нет." : {
       "localizations" : {
         "en" : {
@@ -2802,6 +3106,22 @@
         }
       }
     },
+    "Звук не пропадёт даже в лифте" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keeps playing, even in an elevator"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Звук не пропадёт даже в лифте"
+          }
+        }
+      }
+    },
     "Здесь будут ваши подкасты." : {
       "localizations" : {
         "en" : {
@@ -2814,6 +3134,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Здесь будут ваши подкасты."
+          }
+        }
+      }
+    },
+    "Здесь есть всё, чего не хватало в других приложениях, чтобы заново услышать любимые подкасты." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Everything you’ve missed in other apps, to hear your favorite podcasts in a new way."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Здесь есть всё, чего не хватало в других приложениях, чтобы заново услышать любимые подкасты."
           }
         }
       }
@@ -3428,6 +3764,22 @@
         }
       }
     },
+    "Код открыт:" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open source:"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Код открыт:"
+          }
+        }
+      }
+    },
     "Кэш почти заполнен." : {
       "localizations" : {
         "en" : {
@@ -3620,6 +3972,22 @@
         }
       }
     },
+    "Можно не ждать: остальное добавится, пока вы продолжаете." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No need to wait: the rest is added while you go on."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Можно не ждать: остальное добавится, пока вы продолжаете."
+          }
+        }
+      }
+    },
     "На iPhone. Аудио никуда не отправляется." : {
       "localizations" : {
         "en" : {
@@ -3680,6 +4048,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "На паузе · %@"
+          }
+        }
+      }
+    },
+    "На сайте overcast.fm войдите в аккаунт: Account → Export Your Data → OPML." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sign in at overcast.fm, then Account → Export Your Data → OPML."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "На сайте overcast.fm войдите в аккаунт: Account → Export Your Data → OPML."
           }
         }
       }
@@ -3748,6 +4132,38 @@
         }
       }
     },
+    "Название подкаста" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Podcast name"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Название подкаста"
+          }
+        }
+      }
+    },
+    "Найдите любую фразу выпуска" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Find any phrase in an episode"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Найдите любую фразу выпуска"
+          }
+        }
+      }
+    },
     "Найти в выпуске" : {
       "localizations" : {
         "en" : {
@@ -3812,6 +4228,22 @@
         }
       }
     },
+    "Настройки → Импорт и экспорт → Все данные. Перенесутся и история, и очередь, и заметки с расшифровками." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Settings → Import and Export → All data. Your history, queue, notes, and transcripts come along too."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Настройки → Импорт и экспорт → Все данные. Перенесутся и история, и очередь, и заметки с расшифровками."
+          }
+        }
+      }
+    },
     "Начатые" : {
       "localizations" : {
         "en" : {
@@ -3844,6 +4276,22 @@
         }
       }
     },
+    "Начать" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Get Started"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Начать"
+          }
+        }
+      }
+    },
     "Нашёлся подкаст" : {
       "localizations" : {
         "en" : {
@@ -3872,6 +4320,38 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Не выбран"
+          }
+        }
+      }
+    },
+    "Не получилось перенести" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn’t bring them over"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не получилось перенести"
+          }
+        }
+      }
+    },
+    "Не собираем данные о вас" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No data collected about you"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не собираем данные о вас"
           }
         }
       }
@@ -3920,6 +4400,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Не удалось добавить"
+          }
+        }
+      }
+    },
+    "Не удалось добавить: %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn’t add %@"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не удалось добавить: %@"
           }
         }
       }
@@ -4565,6 +5061,22 @@
         }
       }
     },
+    "Новые выпуски уже ждут вас." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "New episodes are waiting for you."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Новые выпуски уже ждут вас."
+          }
+        }
+      }
+    },
     "Новые выпуски этих подкастов загрузятся и расшифруются автоматически." : {
       "localizations" : {
         "en" : {
@@ -4949,6 +5461,22 @@
         }
       }
     },
+    "Остальное можно добавить сейчас или позже, в настройках." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You can add the rest now, or later in Settings."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Остальное можно добавить сейчас или позже, в настройках."
+          }
+        }
+      }
+    },
     "Остальные" : {
       "localizations" : {
         "en" : {
@@ -5189,6 +5717,38 @@
         }
       }
     },
+    "Отметьте подкасты, и их новые выпуски появятся на первой странице." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pick some podcasts, and their new episodes will show up on the first page."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Отметьте подкасты, и их новые выпуски появятся на первой странице."
+          }
+        }
+      }
+    },
+    "Отмечен подкаст %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ is selected"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Отмечен подкаст %@"
+          }
+        }
+      }
+    },
     "Отписаться" : {
       "localizations" : {
         "en" : {
@@ -5381,6 +5941,22 @@
         }
       }
     },
+    "Переезжайте вместе с подписками" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bring your podcasts with you"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Переезжайте вместе с подписками"
+          }
+        }
+      }
+    },
     "Перейти к подкасту" : {
       "localizations" : {
         "en" : {
@@ -5409,6 +5985,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Перемотка"
+          }
+        }
+      }
+    },
+    "Переносим подписки" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bringing your podcasts over"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Переносим подписки"
           }
         }
       }
@@ -5637,6 +6229,38 @@
         }
       }
     },
+    "Подкасты для тех, кто слушает всерьёз" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Podcasts for people who really listen"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Подкасты для тех, кто слушает всерьёз"
+          }
+        }
+      }
+    },
+    "Подкасты можно выбрать и позже, в поиске." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You can pick podcasts later in Search."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Подкасты можно выбрать и позже, в поиске."
+          }
+        }
+      }
+    },
     "Подойдут файлы kotcast, OPML из другого приложения и CSV с историей." : {
       "localizations" : {
         "en" : {
@@ -5681,6 +6305,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Подписаться"
+          }
+        }
+      }
+    },
+    "Подписаться на %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Follow %@"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Подписаться на %@"
           }
         }
       }
@@ -5989,6 +6629,22 @@
         }
       }
     },
+    "Почти всё на месте" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Almost everything is here"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Почти всё на месте"
+          }
+        }
+      }
+    },
     "Приглушает сейчас" : {
       "localizations" : {
         "en" : {
@@ -6001,6 +6657,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Приглушает сейчас"
+          }
+        }
+      }
+    },
+    "Приложение Apple не умеет сохранять подписки в файл. Нажмите «Выбрать подкасты заново»: любимые быстро найдутся поиском." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple’s app can’t save your podcasts to a file. Tap Pick Podcasts Instead: your favorites are a quick search away."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Приложение Apple не умеет сохранять подписки в файл. Нажмите «Выбрать подкасты заново»: любимые быстро найдутся поиском."
           }
         }
       }
@@ -6081,6 +6753,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Проверьте написание или поищите новый подкаст."
+          }
+        }
+      }
+    },
+    "Проверьте сеть и попробуйте снова или выберите подкасты заново." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Check your connection and try again, or pick podcasts instead."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Проверьте сеть и попробуйте снова или выберите подкасты заново."
           }
         }
       }
@@ -6181,6 +6869,22 @@
         }
       }
     },
+    "Продолжить без подписок" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Continue Without Podcasts"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Продолжить без подписок"
+          }
+        }
+      }
+    },
     "Продолжить загрузку" : {
       "localizations" : {
         "en" : {
@@ -6258,6 +6962,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Прослушано"
+          }
+        }
+      }
+    },
+    "Пусть новые выпуски загружаются сами" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Let new episodes download by themselves"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Пусть новые выпуски загружаются сами"
           }
         }
       }
@@ -6386,6 +7106,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Расшифровка · %@"
+          }
+        }
+      }
+    },
+    "Расшифровка делается прямо на iPhone и разделяет текст по голосам ведущих. Нужное место сохраните в заметку." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Transcripts are made right on your iPhone and separated by the hosts’ voices. Save the part you need to a note."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Расшифровка делается прямо на iPhone и разделяет текст по голосам ведущих. Нужное место сохраните в заметку."
           }
         }
       }
@@ -6534,6 +7270,38 @@
         }
       }
     },
+    "С чего начнём?" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Where shall we start?"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "С чего начнём?"
+          }
+        }
+      }
+    },
+    "Самый популярный в вашей стране" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The most popular in your country"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Самый популярный в вашей стране"
+          }
+        }
+      }
+    },
     "Самый свежий из подписок" : {
       "localizations" : {
         "en" : {
@@ -6578,6 +7346,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Светлая"
+          }
+        }
+      }
+    },
+    "Свой звук для каждого подкаста" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The right sound for every podcast"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Свой звук для каждого подкаста"
           }
         }
       }
@@ -6658,6 +7442,38 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Сейчас автозагрузка выключена в настройках."
+          }
+        }
+      }
+    },
+    "Сейчас вы не в сети Wi-Fi" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You’re not on Wi-Fi right now"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сейчас вы не в сети Wi-Fi"
+          }
+        }
+      }
+    },
+    "Сейчас нет сети" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You’re offline right now"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сейчас нет сети"
           }
         }
       }
@@ -6803,6 +7619,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Скорость"
+          }
+        }
+      }
+    },
+    "Скорость и высота голоса запоминаются отдельно. А задержите палец на дорожке – она приблизится, и вы попадёте точно в нужное место." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Speed and voice pitch are saved for each one. And rest your finger on the timeline: it zooms in, so you land exactly where you want."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Скорость и высота голоса запоминаются отдельно. А задержите палец на дорожке – она приблизится, и вы попадёте точно в нужное место."
           }
         }
       }
@@ -7075,6 +7907,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Сортировка"
+          }
+        }
+      }
+    },
+    "Сохраните список подкастов из прежнего приложения в файл и выберите его здесь. Подойдёт любой файл OPML." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Save the list of podcasts from your old app to a file, then choose it here. Any OPML file will do."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сохраните список подкастов из прежнего приложения в файл и выберите его здесь. Подойдёт любой файл OPML."
           }
         }
       }
@@ -7459,6 +8307,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Только на этот раз"
+          }
+        }
+      }
+    },
+    "Только по Wi-Fi" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wi-Fi Only"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Только по Wi-Fi"
           }
         }
       }

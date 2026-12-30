@@ -345,6 +345,11 @@ private struct LayerWindow: ViewModifier, Animatable {
   }
 }
 
+extension View {
+  /// The toast of `Shell`, for what stands in front before there is one.
+  public func toasts(_ text: Binding<String?>) -> some View { overlay(alignment: .top) { ToastView(text: text) } }
+}
+
 struct ToastView: View {
   @Environment(\.theme) private var theme
   @Environment(\.accessibilityReduceMotion) private var reduceMotion

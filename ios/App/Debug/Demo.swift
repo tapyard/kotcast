@@ -44,6 +44,8 @@
     /// `-demo-background`: the app does not hear that it is in front, as in a start by the system that makes a window.
     static let isInBackground = CommandLine.arguments.contains("-demo-background")
 
+    private static let welcomes = CommandLine.arguments.contains("-demo-welcome")
+
     private let folder: URL
     private let isStale: Bool
     private let isEmpty: Bool
@@ -63,7 +65,7 @@
 
     init?(_ arguments: [String]) {
       run = AppRun(arguments)
-      guard run != nil || arguments.contains("-demo") || arguments.contains("-demo-empty") else { return nil }
+      guard run != nil || arguments.contains("-demo") || arguments.contains("-demo-empty") || arguments.contains("-demo-welcome") else { return nil }
       func value(_ name: String) -> String? {
         arguments.firstIndex(of: name).flatMap { arguments.indices.contains($0 + 1) ? arguments[$0 + 1] : nil }
       }
@@ -71,7 +73,8 @@
       isServerSilent = value("-demo-net") == "silent"
       readyFile = value("-demo-ready").map { URL(filePath: $0) }
       isStale = arguments.contains("-demo-stale")
-      isEmpty = arguments.contains("-demo-empty")
+      // `-demo-welcome`: a new listener, who is welcomed; `-demo-empty` goes past that.
+      isEmpty = arguments.contains("-demo-empty") || arguments.contains("-demo-welcome")
       isSilent = !arguments.contains("-demo-sound")
       places = value("-demo-open")?.split(separator: ",").map(String.init) ?? []
       let needsServer = places.contains { ($0.hasPrefix("server") && $0 != "server-login") || $0.hasPrefix("book") }
@@ -96,11 +99,11 @@
       if !isEmpty, !isAgain { try await seed(place, transport) }
       let key = Key()
       if server == .ready { key.text = DemoServer.key }
-      if CommandLine.arguments.contains("-demo-live") { return try AppModel(folder: place, baseVolume: isSilent ? 0 : 1) }
+      if CommandLine.arguments.contains("-demo-live") { return try AppModel(folder: place, baseVolume: isSilent ? 0 : 1, mayWelcome: Self.welcomes) }
       transport.setOnline(path.isSatisfied)
       transport.setSilent(isServerSilent)
       return try AppModel(
-        folder: place, transport: transport, status: FixedNetwork(path: path), baseVolume: isSilent ? 0 : 1,
+        folder: place, transport: transport, status: FixedNetwork(path: path), baseVolume: isSilent ? 0 : 1, mayWelcome: Self.welcomes,
         serverKey: ({ key.text }, { key.text = $0 }))
     }
 
@@ -271,6 +274,25 @@
           let file = URL.temporaryDirectory.appending(path: "demo.kotcast")
           try? await app.library.exportBackup(to: file)
           app.openFile(file)
+        case "welcome-value": app.welcome?.go(to: .value)
+        case "welcome-text", "welcome-sound":
+          app.welcome?.go(to: .value)
+          app.welcome?.slide = place == "welcome-text" ? 1 : 2
+        case "welcome-move": app.welcome?.go(to: .move)
+        // As if the file had been chosen in the picker of the system.
+        case "welcome-list": app.bring(folder.appending(path: "import.opml"))
+        case "welcome-pick": app.welcome?.go(to: .pick)
+        case "welcome-genre":
+          app.welcome?.search.genre = 1533
+          app.welcome?.go(to: .pick)
+        // After «Подписаться» on what is ticked: the slides with a podcast of the listener.
+        case "welcome-own", "welcome-own-sound":
+          guard let all = try? await app.directory.popular(country: "RU", genre: nil), let show = all.first(where: { $0.title == "Радио-Т" }) ?? all.first else { continue }
+          app.welcome?.toggle(show)
+          app.add([OPML.Feed(title: show.title, url: show.feedURL.absoluteString)])
+          app.welcome?.go(to: .value)
+          app.welcome?.slide = place == "welcome-own" ? 0 : 2
+        case "welcome-loads": app.welcome?.go(to: .loads)
         case "language": if let show = sound?.row.showID { router.sheet = .speechLanguage(show, then: nil) }
         case "server-login": router.push(.serverLogin)
         case "server": router.push(.server)

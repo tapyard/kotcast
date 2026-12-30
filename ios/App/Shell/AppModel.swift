@@ -33,6 +33,8 @@ import Transcription
   /// «Запомнить 1,5× для «Радио-Т»?», after the sheet «Скорость».
   var speedOffer: OfferedSpeed?
   var transfer = TransferState()
+  /// The first launch, in place of the tabs until it is over.
+  private(set) var welcome: Welcome?
   /// For the menus of the lists, which cannot wait for an answer.
   private(set) var queued: Set<EpisodeID> = []
   private(set) var queuedBooks: Set<ShowID> = []
@@ -59,9 +61,10 @@ import Transcription
   @ObservationIgnored private let log = Log("app")
 
   /// `baseVolume`: 0 keeps the demo silent. `serverKey`: where that of Audiobookshelf is kept. `background`: the name of the session that loads while the app sleeps; `nil`: none.
+  /// `mayWelcome`: a new listener is welcomed; not in the demo.
   init(
     folder: URL, transport: any Transport = URLSessionTransport(), status: any NetworkStatus = SystemNetworkStatus(),
-    baseVolume: Float = 1, background: String? = nil,
+    baseVolume: Float = 1, background: String? = nil, mayWelcome: Bool = true,
     serverKey: (read: @MainActor () -> String?, write: @MainActor (String?) -> Void) = (ServerKey.read, ServerKey.write)
   ) throws {
     let library = try Library(directory: folder.appending(path: "Library"))
@@ -130,6 +133,7 @@ import Transcription
     coverViewer = CoverViewer { covers.uiImage($0, .full).map(Image.init(uiImage:)) }
     lockScreen = NowPlayingBridge(controller: player, session: session)
 
+    if mayWelcome, !settings.isWelcomed, (try? library.isNew()) == true { welcome = Welcome() }
     server.onSettings = { [weak playback] new in playback?.change { $0.server = new } }
     playback.onNotice = { [weak self] in self?.show($0) }
     downloads.onNoRoom = { [router] id in
@@ -162,6 +166,14 @@ import Transcription
     Task { [weak self, library] in
       for await new in library.bookFiles() { self?.take(new) }
     }
+  }
+
+  /// The end of the first launch. It does not come again.
+  func endWelcome() {
+    playback.change { $0.isWelcomed = true }
+    welcome = nil
+    // They were added while nobody could see it.
+    if transfer.work == nil { sayFailed(transfer.failed) }
   }
 
   func take(_ new: [ShowID: BookFiles]) {

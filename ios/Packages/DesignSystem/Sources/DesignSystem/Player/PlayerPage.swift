@@ -157,6 +157,7 @@ extension EnvironmentValues {
 public struct PlayerHeader<Details: View>: View {
   @Environment(\.theme) private var theme
   @Environment(\.isTight) private var isTight
+  @Environment(\.isShow) private var isShow
   @Environment(\.dynamicTypeSize) private var typeSize
   private let title: String
   private let show: String
@@ -183,7 +184,7 @@ public struct PlayerHeader<Details: View>: View {
       ShowLine(
         show: show, cover: cover, coverSide: isTight ? 46 : 62, isWide: true, isTight: isTight, details: { details }, action: openShow)
       Button(action: openEpisode) {
-        Words(title: title).textRole(isTight ? .section : .player).multilineTextAlignment(.leading).lineLimit(3)
+        Words(title: title).textRole(isTight ? .section : .player).multilineTextAlignment(.leading).lineLimit(isShow ? 2 : 3)
           .frame(maxWidth: .infinity, minHeight: 52, alignment: .leading)
           .contentShape(.rect)
       }

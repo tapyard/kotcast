@@ -49,6 +49,9 @@ public struct AppSettings: Equatable, Sendable {
   /// Those chosen before, the last one first.
   public var recentCountries: [String] = []
 
+  /// The first launch was gone through, or left.
+  public var isWelcomed = false
+
   public init() {}
 
   /// What the player does to the sound.

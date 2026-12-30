@@ -18,6 +18,12 @@ struct TransferState {
   var added = 0
   /// Podcasts of the last list that did not load.
   var failed: [OPML.Feed] = []
+  /// The last file is in the library: what was in it, for the first launch. `nil` while it is read, and when it could not be.
+  var brought: Brought?
+
+  struct Brought: Equatable {
+    var shows = 0, history = 0, queue = 0, notes = 0, transcripts = 0
+  }
 }
 
 enum ExportKind { case all, subscriptions, history, notes, transcripts }
@@ -101,7 +107,7 @@ extension AppModel {
             "Добавить подписки?", message: "В файле \(Format.plural(feeds.count, "подкаст", "подкаста", "подкастов", english: "podcast")).", button: "Добавить",
             isDangerous: false
           ) { [weak self] in
-            self?.router.push(.transfer)
+            self?.showTransfer()
             self?.add(feeds)
           }
         case .backup(let backup):
@@ -109,7 +115,7 @@ extension AppModel {
             "Импортировать данные?", message: "\(Self.summary(of: backup)). Ваши данные сохранятся.", button: "Импортировать",
             isDangerous: false
           ) { [weak self] in
-            self?.router.push(.transfer)
+            self?.showTransfer()
             self?.add(backup)
           }
         }
@@ -118,6 +124,26 @@ extension AppModel {
       }
     }
   }
+
+  /// Chosen in the first launch, where a press on «Выбрать файл» is the answer already.
+  func bring(_ url: URL) {
+    guard transfer.work == nil else { return }
+    Task {
+      do {
+        let file = try await TransferFile.read(Self.contents(of: url))
+        showTransfer()
+        switch file {
+        case .subscriptions(let feeds): add(feeds)
+        case .backup(let backup): add(backup)
+        }
+      } catch {
+        router.toast = (error as? TransferError)?.localizedDescription ?? String(localized: "Не удалось открыть файл")
+      }
+    }
+  }
+
+  /// Where it is seen how far it is.
+  private func showTransfer() { if let welcome { welcome.go(to: .bringing) } else { router.push(.transfer) } }
 
   @concurrent private nonisolated static func contents(of url: URL) async throws -> Data {
     let isScoped = url.startAccessingSecurityScopedResource()
@@ -144,7 +170,10 @@ extension AppModel {
   /// Three at a time; those that are there already count too.
   func add(_ feeds: [OPML.Feed]) {
     guard transfer.work == nil else { return }
+    // «Повторить»: those that came before count too.
+    let before = feeds == transfer.failed ? transfer.brought?.shows ?? 0 : 0
     transfer = TransferState(work: .importing(done: 0, feeds: feeds.count), waiting: feeds)
+    let wasWelcoming = welcome != nil
     Task {
       async let one: Void = addWaiting(of: feeds.count)
       async let two: Void = addWaiting(of: feeds.count)
@@ -152,12 +181,25 @@ extension AppModel {
       _ = await (one, two, three)
       // In the order of the file.
       let failed = Set(transfer.failed)
-      transfer = TransferState(failed: feeds.filter(failed.contains))
-      if failed.count < feeds.count {
+      let added = before + feeds.count - failed.count
+      transfer = TransferState(failed: feeds.filter(failed.contains), brought: added > 0 ? TransferState.Brought(shows: added) : nil)
+      // The first launch says it on its page.
+      if welcome != nil {
+      } else if wasWelcoming, !failed.isEmpty {
+        sayFailed(transfer.failed)
+      } else if failed.count < feeds.count {
         router.toast = String(localized: "Добавили \(Format.plural(feeds.count - failed.count, "подписку", "подписки", "подписок", english: "podcast"))")
       }
       await autos.update()
     }
+  }
+
+  /// Podcasts chosen in the first launch did not come: where they can be tried again.
+  func sayFailed(_ feeds: [OPML.Feed]) {
+    guard !feeds.isEmpty else { return }
+    router.showToast(
+      String(localized: "Не удалось добавить: \(Format.plural(feeds.count, "подкаст", "подкаста", "подкастов", english: "podcast"))"),
+      action: ToastAction("Открыть", icon: .info) { [router] in router.push(.transfer) })
   }
 
   private func addWaiting(of count: Int) async {
@@ -190,14 +232,21 @@ extension AppModel {
       transcription.adopt(result.transcripts)
       if result.wasEmpty, let settings = backup.settings { apply(settings) }
       transfer.work = nil
-      router.toast =
-        if result.isNothing {
-          String(localized: "Всё это уже есть в приложении")
-        } else if backup.skipped > 0 {
-          String(localized: "Данные импортированы, но часть файла повреждена")
-        } else {
-          String(localized: "Данные импортированы")
-        }
+      transfer.brought = TransferState.Brought(
+        shows: backup.shows.count { $0.isSubscribed == true }, history: backup.episodes.count { $0.listening != nil }, queue: result.queued,
+        notes: backup.episodes.count { $0.notes != nil }, transcripts: backup.episodes.count { $0.transcript != nil })
+      let isWhole = !result.isNothing && backup.skipped == 0
+      // The first launch says on its page that all went well.
+      if welcome == nil || !isWhole {
+        router.toast =
+          if result.isNothing {
+            String(localized: "Всё это уже есть в приложении")
+          } else if backup.skipped > 0 {
+            String(localized: "Данные импортированы, но часть файла повреждена")
+          } else {
+            String(localized: "Данные импортированы")
+          }
+      }
       result.saved.forEach { downloads.load($0) }
       await feeds.refreshAll()
       await autos.update()

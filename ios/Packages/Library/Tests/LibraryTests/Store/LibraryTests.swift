@@ -22,6 +22,13 @@ import Testing
     #expect(try test.directory.resourceValues(forKeys: [.isExcludedFromBackupKey]).isExcludedFromBackup != true)
   }
 
+  /// The first launch is for those who have nothing here, not after an update.
+  @Test func itIsNewUntilAPodcastComes() async throws {
+    #expect(try library.isNew())
+    _ = try await library.merge(feed([item(1)]), from: mainURL)
+    #expect(try !library.isNew())
+  }
+
   @Test func commitsAreSynced() throws {
     let modes = try library.pool.writeWithoutTransaction { db in
       try ["synchronous", "fullfsync"].map { try Int.fetchOne(db, sql: "PRAGMA \($0)") }
@@ -177,6 +184,7 @@ import Testing
     settings.showsCalendar = true
     settings.country = "KZ"
     settings.recentCountries = ["RU"]
+    settings.isWelcomed = true
     let mirror = Mirror(reflecting: settings).children.map { "\($0.value)" }
     #expect(!zip(mirror, Mirror(reflecting: AppSettings()).children.map { "\($0.value)" }).contains { $0 == $1 })
     try await library.updateSettings { [settings] in $0 = settings }

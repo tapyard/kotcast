@@ -55,6 +55,78 @@ import XCTest
     XCTAssertTrue(app.buttons["Пауза"].firstMatch.waitForExistence(timeout: 20))
   }
 
+  /// A new listener without a file: the podcast that ticks itself, another one, the slides, «Любая сеть». It never comes again.
+  func testANewListenerIsWelcomed() throws {
+    continueAfterFailure = false
+    app = try DemoApp(arguments: ["-demo-welcome", "-demo-net", "cellular"]).app
+    press("Начать")
+    press("Overcast, OPML")
+    see("На сайте overcast.fm")
+    press("Выбрать подкасты заново")
+
+    let first = app.buttons.matching(NSPredicate(format: "label CONTAINS 'Пять минут науки'")).firstMatch
+    waitUntil("the most popular one ticks itself") { first.exists && first.isSelected }
+    XCTAssertTrue(button("Подписаться на 1 подкаст").waitForExistence(timeout: 5))
+    first.tap()
+    XCTAssertTrue(button("Продолжить без подписок").waitForExistence(timeout: 5))
+    first.tap()
+
+    // Words and a genre: what was found is sifted, and the tick from before is not lost.
+    let field = app.textFields.firstMatch
+    field.tap()
+    field.typeText("радио")
+    let radio = app.buttons.matching(NSPredicate(format: "label CONTAINS 'Радио-Т'")).firstMatch
+    XCTAssertTrue(radio.waitForExistence(timeout: 10))
+    press("Жанр")
+    press("Юмор")
+    see("В этом жанре ничего нет.")
+    press("Все жанры")
+    XCTAssertTrue(radio.waitForExistence(timeout: 10))
+    press("Очистить")
+    waitUntil("the popular ones again") { first.exists && first.isSelected }
+    app.swipeDown()
+    app.buttons.matching(NSPredicate(format: "label CONTAINS 'Радио-Т'")).firstMatch.tap()
+    press("Подписаться на 2 подкаста")
+
+    see("Звук не пропадёт даже в лифте")
+    press("Дальше")
+    see("Найдите любую фразу выпуска")
+    // The slides also follow a finger.
+    app.swipeLeft()
+    see("Свой звук для каждого подкаста")
+    press("Дальше")
+
+    see("Сейчас вы не в сети Wi-Fi")
+    press("Загружать на любой сети")
+    see("Почему небо синее")
+
+    app = try DemoApp(["settings"], arguments: ["-demo-welcome", "-demo-again"]).app
+    XCTAssertTrue(button("Любая сеть").waitForExistence(timeout: 20))
+    XCTAssertTrue(button("Любая сеть").isSelected)
+    XCTAssertFalse(button("Начать").exists)
+  }
+
+  /// The list of another app: the picker of the system comes, and what is in the file.
+  func testPodcastsAreBroughtInTheFirstLaunch() throws {
+    continueAfterFailure = false
+    app = try DemoApp(["welcome-move"], arguments: ["-demo-welcome"]).app
+    press("Выбрать файл")
+    // It is drawn by another process; its bar is in the tree.
+    let picker = app.navigationBars["FullDocumentManagerViewControllerNavigationBar"].firstMatch
+    XCTAssertTrue(picker.waitForExistence(timeout: 20), app.debugDescription)
+
+    app = try DemoApp(["welcome-list"], arguments: ["-demo-welcome"]).app
+    see("Почти всё на месте")
+    see("Не удалось добавить: 1 подкаст")
+    press("Продолжить")
+    see("Звук не пропадёт даже в лифте")
+    press("Пропустить")
+    see("Пусть новые выпуски загружаются сами")
+    XCTAssertFalse(app.staticTexts["Сейчас вы не в сети Wi-Fi"].exists)
+    press("Только по Wi-Fi")
+    XCTAssertTrue(app.buttons["Библиотека"].firstMatch.waitForExistence(timeout: 20))
+  }
+
   func testFromTheFirstLaunchToTheNextEpisode() throws {
     continueAfterFailure = false
     app = try DemoApp(arguments: ["-demo-empty"]).app
@@ -410,6 +482,7 @@ import XCTest
     bringUp(never)
     never.tap()
     waitUntil("the choice") { never.isSelected }
+    bringUp(offline)
     offline.coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: 0.5)).tap()
     waitUntil("the switch") { offline.value as? String == "1" }
     shot("settings")

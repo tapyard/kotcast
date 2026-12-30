@@ -60,7 +60,7 @@ targets:
         NSLocalNetworkUsageDescription: Приложение подключается к вашему серверу Audiobookshelf в домашней сети.
     settings:
       base:
-        MARKETING_VERSION: "1.1"
+        MARKETING_VERSION: "1.2"
         # One more for every upload to App Store Connect.
         CURRENT_PROJECT_VERSION: "11"
         PRODUCT_BUNDLE_IDENTIFIER: com.tapyard.kotcast

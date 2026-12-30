@@ -1,6 +1,22 @@
 {
   "sourceLanguage" : "ru",
   "strings" : {
+    "С чего всё началось" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "How It All Began"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "С чего всё началось"
+          }
+        }
+      }
+    },
     "" : {},
     "%@" : {
       "localizations" : {
@@ -78,6 +94,38 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "+15 минут"
+          }
+        }
+      }
+    },
+    "А потом появился лифт." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "And then the elevator arrived."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "А потом появился лифт."
+          }
+        }
+      }
+    },
+    "Аня" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anna"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Аня"
           }
         }
       }
@@ -194,6 +242,22 @@
         }
       }
     },
+    "Вопросы слушателей" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Listener Questions"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вопросы слушателей"
+          }
+        }
+      }
+    },
     "Воспроизвести" : {
       "localizations" : {
         "en" : {
@@ -291,6 +355,22 @@
         }
       }
     },
+    "Вы в лифте, сети нет" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In an elevator, no signal"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вы в лифте, сети нет"
+          }
+        }
+      }
+    },
     "Вы подписаны" : {
       "localizations" : {
         "en" : {
@@ -335,6 +415,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Высота голоса"
+          }
+        }
+      }
+    },
+    "Выходит, самый важный транспорт в городе ездит вверх и вниз." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "So the most important transport in a city goes up and down."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Выходит, самый важный транспорт в городе ездит вверх и вниз."
           }
         }
       }
@@ -387,6 +483,70 @@
         }
       }
     },
+    "Гонка небоскрёбов" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The Skyscraper Race"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Гонка небоскрёбов"
+          }
+        }
+      }
+    },
+    "Городские истории" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "City Stories"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Городские истории"
+          }
+        }
+      }
+    },
+    "Да, дом перевернулся. Без лифта не было бы ни одного небоскрёба." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yes, it turned the house around. Without it there wouldn’t be a single skyscraper."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Да, дом перевернулся. Без лифта не было бы ни одного небоскрёба."
+          }
+        }
+      }
+    },
+    "Давайте теперь о том, кто его придумал." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Now let’s talk about who came up with it."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Давайте теперь о том, кто его придумал."
+          }
+        }
+      }
+    },
     "Действия с фрагментом" : {
       "localizations" : {
         "en" : {
@@ -399,6 +559,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Действия с фрагментом"
+          }
+        }
+      }
+    },
+    "До лифта верхние этажи сдавали дешевле всех." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Before elevators, the top floors were the cheapest to rent."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "До лифта верхние этажи сдавали дешевле всех."
           }
         }
       }
@@ -447,6 +623,38 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Добавить текст"
+          }
+        }
+      }
+    },
+    "Добавлено в заметку" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Added to Note"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Добавлено в заметку"
+          }
+        }
+      }
+    },
+    "Дом без лифта" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A House Without an Elevator"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Дом без лифта"
           }
         }
       }
@@ -675,6 +883,38 @@
         }
       }
     },
+    "И вид из окна вдруг стал стоить денег." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "And suddenly the view was worth money."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "И вид из окна вдруг стал стоить денег."
+          }
+        }
+      }
+    },
+    "И он до сих пор самый безопасный." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "And it’s still the safest one."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "И он до сих пор самый безопасный."
+          }
+        }
+      }
+    },
     "Изменить порядок: %@" : {
       "localizations" : {
         "en" : {
@@ -707,6 +947,22 @@
         }
       }
     },
+    "Именно. Кому охота пешком на шестой, да ещё с углём?" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Exactly. Who wants to climb six floors, with coal?"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Именно. Кому охота пешком на шестой, да ещё с углём?"
+          }
+        }
+      }
+    },
     "К текущей фразе" : {
       "localizations" : {
         "en" : {
@@ -719,6 +975,54 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "К текущей фразе"
+          }
+        }
+      }
+    },
+    "Как лифт изменил города" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "How the Elevator Changed Cities"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Как лифт изменил города"
+          }
+        }
+      }
+    },
+    "Лев" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leo"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Лев"
+          }
+        }
+      }
+    },
+    "Лифт с тормозом. Старых люди боялись: оборвётся трос – и всё." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "An elevator with a brake. People feared the old ones: if the rope broke, that was it."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Лифт с тормозом. Старых люди боялись: оборвётся трос – и всё."
           }
         }
       }
@@ -800,6 +1104,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Назад 15 секунд"
+          }
+        }
+      }
+    },
+    "Найти в выпуске" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Find in Episode"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Найти в выпуске"
           }
         }
       }
@@ -964,6 +1284,22 @@
         }
       }
     },
+    "Первый лифт с тормозом" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The First Elevator with a Brake"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Первый лифт с тормозом"
+          }
+        }
+      }
+    },
     "Переместить выше" : {
       "localizations" : {
         "en" : {
@@ -1060,6 +1396,22 @@
         }
       }
     },
+    "Показать, где взять файл" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Shows where to get the file"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Показать, где взять файл"
+          }
+        }
+      }
+    },
     "Предыдущая глава" : {
       "localizations" : {
         "en" : {
@@ -1124,6 +1476,22 @@
         }
       }
     },
+    "Пример расшифровки" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sample Transcript"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Пример расшифровки"
+          }
+        }
+      }
+    },
     "Приостановить" : {
       "localizations" : {
         "en" : {
@@ -1184,6 +1552,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Продолжить с %1$@: %2$@"
+          }
+        }
+      }
+    },
+    "Пропустить" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Skip"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Пропустить"
           }
         }
       }
@@ -1280,6 +1664,38 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Сегодня"
+          }
+        }
+      }
+    },
+    "Сеть вернулась" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Back online"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сеть вернулась"
+          }
+        }
+      }
+    },
+    "Сеть есть" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Online"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сеть есть"
           }
         }
       }
@@ -1492,6 +1908,22 @@
         }
       }
     },
+    "Страница %lld из %lld" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Page %1$lld of %2$lld"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Страница %1$lld из %2$lld"
+          }
+        }
+      }
+    },
     "Таймер сна" : {
       "localizations" : {
         "en" : {
@@ -1520,6 +1952,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Текущая часть"
+          }
+        }
+      }
+    },
+    "То есть пентхаус был чердаком для бедных?" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "So a penthouse was an attic for the poor?"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "То есть пентхаус был чердаком для бедных?"
           }
         }
       }
@@ -1588,6 +2036,22 @@
         }
       }
     },
+    "Шаг %lld из %lld" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Step %1$lld of %2$lld"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Шаг %1$lld из %2$lld"
+          }
+        }
+      }
+    },
     "меньше минуты" : {
       "localizations" : {
         "en" : {
@@ -1600,6 +2064,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "меньше минуты"
+          }
+        }
+      }
+    },
+    "небоскрёб" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "skyscraper"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "небоскрёб"
           }
         }
       }

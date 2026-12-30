@@ -71,7 +71,7 @@
     }
 
     func makeApp() throws -> AppModel {
-      let app = try AppModel(folder: Self.folder, transport: asked, baseVolume: Self.volume, background: "com.tapyard.kotcast.run")
+      let app = try AppModel(folder: Self.folder, transport: asked, baseVolume: Self.volume, background: "com.tapyard.kotcast.run", mayWelcome: false)
       self.app = app
       // Both are private in `AppModel`, and nothing but this run needs them.
       let parts = Mirror(reflecting: app)

@@ -10,6 +10,7 @@ public struct SpeedWheel: View {
 
   @Environment(\.theme) private var theme
   @Environment(\.accessibilityReduceMotion) private var reduceMotion
+  @Environment(\.isShow) private var isShow
   @ScaledMetric(relativeTo: .title2) private var notch: CGFloat = 46
   @Binding private var rate: Double
   @State private var stop: Int?
@@ -25,7 +26,7 @@ public struct SpeedWheel: View {
       ActionButton(LocalizedStringResource("Обычная скорость", bundle: .module), isWide: true) { turn(to: 1) }
     }
     .onChange(of: rate) { if stop != Self.index(of: rate) { turn(to: rate) } }
-    .sensoryFeedback(.selection, trigger: stop)
+    .sensoryFeedback(.selection, trigger: stop) { _, _ in !isShow }
   }
 
   private var wheel: some View {

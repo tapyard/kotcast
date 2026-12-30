@@ -115,3 +115,29 @@ struct TimelineTests {
     #expect(SpeedWheel.rates[5] == 1)
   }
 }
+
+/// The first scene of `PlayerShow`: the sound never comes to where nothing is on the phone.
+@Test func theShowWithoutANetworkNeverRunsDry() {
+  var last = OfflineMoment(at: 0)
+  for step in 0...Int(OfflineMoment.length * 10) {
+    let now = OfflineMoment(at: Double(step) / 10)
+    #expect(now.share < now.loaded - 0.05)
+    #expect(now.loaded >= last.loaded)
+    if now.network == .gone, last.network == .gone { #expect(now.loaded == last.loaded) }
+    last = now
+  }
+  #expect(last.download == .downloaded)
+}
+
+/// The finger of the last scene comes to rest on the beginning of a chapter, on the track of a short episode and of a long one.
+@Test(arguments: [1500.0, 2520, 12_000]) func theFingerOfTheShowFindsAChapter(duration: Double) {
+  let chapter = duration * 0.6
+  let episode = PlayerShow.Episode(
+    title: "", show: "", cover: nil, duration: duration, chapters: [ChapterItem(start: 0, title: "a"), ChapterItem(start: chapter, title: "b")])
+  let (rough, end) = episode.drag
+  let span = TimelineGeometry.zoomSpan(duration)
+  let start = TimelineGeometry.zoomStart(at: rough * duration, x: rough * 300, width: 300, span: span)
+  let found = TimelineGeometry.time(atX: end * 300, start: start, span: span, width: 300, duration: duration)
+  #expect(abs(found - chapter) < 0.01)
+  #expect((0.1...0.95).contains(end))
+}

@@ -136,6 +136,11 @@ public final class Library: Sendable {
   // MARK: - Settings
 
   /// At once, for the first frame of the app.
+  /// No podcast was ever added or looked at: the app is new here.
+  public func isNew() throws -> Bool {
+    try pool.read { try Bool.fetchOne($0, sql: "SELECT NOT EXISTS (SELECT 1 FROM show)") ?? true }
+  }
+
   public func currentSettings() throws -> AppSettings { try pool.read(AppSettings.read) }
 
   public func updateSettings(_ change: @escaping @Sendable (inout AppSettings) -> Void) async throws {

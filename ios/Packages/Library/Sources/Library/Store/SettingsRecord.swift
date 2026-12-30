@@ -25,6 +25,7 @@ extension AppSettings {
     Field("audioLimit", \.audioLimit), Field("proxy", \.proxy), Field("server", \.server), Field("serverOrders", \.serverOrders), Field("lastEpisode", \.lastEpisode),
     Field("lastRefresh", \.lastRefresh), Field("sleepBookmark", \.sleepBookmark),
     Field("showsCalendar", \.showsCalendar), Field("country", \.country), Field("recentCountries", \.recentCountries),
+    Field("isWelcomed", \.isWelcomed),
   ]
 
   static func read(_ db: Database) throws -> AppSettings {
